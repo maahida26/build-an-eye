@@ -17,7 +17,7 @@ export default {
     return {...rest, density, mix};
   },
   n: 'Camera',
-  cost: 12,
+  cost: 10,
   gather: 1,
   sharp: 1,
   parameters: ['ap', 'vr', 'density', 'mix', 'len', 'col', 'pos', 'tap'],

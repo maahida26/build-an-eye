@@ -1,6 +1,6 @@
 export default {
   n: 'Pit & pinhole',
-  cost: 0,
+  cost: 2,
   gather: .15,
   sharp: .12,
   parameters: ['ap', 'rods', 'cones', 'col', 'pos'],

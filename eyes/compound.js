@@ -1,6 +1,6 @@
 export default {
   n: 'Compound',
-  cost: 6,
+  cost: 10,
   gather: .5,
   sharp: .35,
   parameters: ['ap', 'cones', 'col', 'pos'],

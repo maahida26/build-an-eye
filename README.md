@@ -41,7 +41,7 @@ The dragonfly replaced a box jellyfish that was in the first version.
 
 | Parameter | Control | Cost |
 |---|---|---|
-| Type of eye | Buttons | Pit & pinhole 0, Compound 6, Concave mirror 8, Camera 12 |
+| Type of eye | Buttons | Pit & pinhole 2, Compound 10, Camera 10 |
 | Aperture | Slider 0–10 | 1 per step |
 | Aperture variability | Slider 0–6 | 1 per step |
 | Photoreceptor density (camera) | Slider 0–20 | 1 per step |
@@ -55,7 +55,7 @@ The dragonfly replaced a box jellyfish that was in the first version.
 
 Each eye type has its own draft and 50-token budget for the current animal. Switching types restores the corresponding settings, even when the previous design has spent all 50 tokens. Testing evaluates only the selected draft. Loading a real eye replaces the draft for its type. Changing animals or reloading starts fresh, except when the host restores a hot snapshot.
 
-All types have aperture, color vision and eye position. Compound uses photoreceptors. Pit & pinhole uses rods and cones. Mirror adds rod length.
+All types have aperture, color vision and eye position. Compound uses photoreceptors. Pit & pinhole uses rods and cones.
 
 Camera uses density for the combined number of rods and cones. The five ratio settings allocate 0%, 1/6, 1/2, 4/5 or 100% of density to rods and the rest to cones. Fractional amounts are kept for simulation. At Medium, density 20 reproduces 10 rods and 10 cones. The preset table below shows equivalent counts. Cat uses 10 High, dragonfish 10 All Rods and falcon 12 Low. Rod length remains independent. Unavailable settings stay at zero.
 
@@ -74,7 +74,7 @@ All of this is in the `stats()` function. The numbers are tuned for gameplay and
 S  = gather[type] × (0.4 + aperture×0.16) × (0.3 + rods×0.35 + cones×0.12) × (1 + rodLength×0.12) × (tapetum ? 1.6 : 1)
 E0 = L × S / 1.5
 ```
-gather: pinhole 0.15, compound 0.5, mirror 1.1, camera 1.
+gather: pinhole 0.15, compound 0.5, camera 1.
 
 **Aperture variability** then pulls `E0` toward a comfortable 1.3, by up to a factor of `2^(variability×0.5)` (up to 8× at 6).
 
@@ -88,14 +88,13 @@ Exposure ranges:
 ```
 A = sharp[type] × min(1, 0.25 + 0.075 × receptors)
 ```
-sharp: pinhole 0.12, compound 0.35, mirror 0.6, camera 1.
+sharp: pinhole 0.12, compound 0.35, camera 1.
 
 `receptors` depends on the light. In bright scenes (`L ≥ 0.3`) it is the number of cones. In dim scenes it is (cones + rods) × 0.3, because cones barely work in the dark and rods pool their signals.
 
 What sharpness looks like:
 - Blur is drawn by shrinking the picture and enlarging it again.
 - Compound eyes are drawn as a mosaic of dots instead.
-- Concave mirror eyes get a faint offset ghost image.
 
 **Color**
 - With **zero cones the player sees in gray**, whatever color vision they chose. The one exception is red light (below).
@@ -142,10 +141,10 @@ The real animals' settings, which are also the "See through the real eye" preset
 
 | Animal | Type | Ap | Ap. var. | Rods | Cones | Rod length | Color | Position | Tapetum | Cost |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Cat | Camera | 8 | 6 | 8 | 2 | 4 | Di | 2 | Yes | 50 |
-| Dragonfly | Compound | 7 | 0 | 0 | 10 | 0 | 5 or more | 10 | No | 39 |
-| Dragonfish | Camera | 10 | 0 | 10 | 0 | 8 | Di (rod pigments) | 6 | Yes | 50 |
-| Falcon | Camera | 4 | 3 | 2 | 10 | 1 | Tetra | 5 | No | 44 |
+| Cat | Camera | 8 | 6 | 8 | 2 | 4 | Di | 2 | Yes | 48 |
+| Dragonfly | Compound | 7 | 0 | 0 | 10 | 0 | 5 or more | 10 | No | 43 |
+| Dragonfish | Camera | 10 | 0 | 10 | 0 | 8 | Di (rod pigments) | 6 | Yes | 48 |
+| Falcon | Camera | 4 | 3 | 2 | 10 | 1 | Tetra | 5 | No | 42 |
 
 Insects have no rods or cones. In the game, the dragonfly's photoreceptors count as cones, and its facts explain this to the player.
 
@@ -175,7 +174,7 @@ Insects have no rods or cones. In the game, the dragonfly's photoreceptors count
 ## Open questions and things to check
 
 - **Eye position description:** the original brief had this as "Eye position?" with no text, so the current description was written from scratch. Check that it matches what the team wants.
-- **Eye types:** the original brief said there are 10 fundamentally different eye types but was cut off there. The game offers four (camera, compound, concave mirror, pit & pinhole) and says there are about 10 in total.
+- **Eye types:** the original brief said there are 10 fundamentally different eye types but was cut off there. The game offers three (camera, compound, pit & pinhole) and says there are about 10 in total.
 - **Color vision request:** the request for more than four color classes said "dragonfish". It was taken to mean the **dragonfly**, since the loosejaw dragonfish sees few colors. Confirm this with whoever asked.
 - **Science checks before students use it:**
   - Whether the loosejaw dragonfish has a tapetum (the game says it has "a reflective layer behind the retina").

@@ -1,11 +1,9 @@
 import pinhole from '../eyes/pinhole.js';
 import compound from '../eyes/compound.js';
-import mirror from '../eyes/mirror.js';
 import camera from '../eyes/camera.js';
 export const TYPES = {
   pinhole,
   compound,
-  mirror,
   camera
 };
 export const BUDGET = 50;

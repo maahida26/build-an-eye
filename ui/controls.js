@@ -16,7 +16,7 @@ const CTRL = [{
     n: t.n,
     cost: t.cost
   })),
-  info: 'Scientists recognize about 10 fundamentally different ways of building an eye. Here are four. <b>Camera:</b> one lens focuses a sharp image onto the retina, as in humans and octopuses. <b>Compound:</b> hundreds of tiny tubes (ommatidia), each seeing one dot of the scene, so the world looks like a mosaic, as in insects. <b>Concave mirror:</b> a curved mirror behind the retina reflects and focuses light, as in scallops. <b>Pit &amp; pinhole:</b> a cup of light-sensitive cells, or a tiny hole with no lens. It costs almost nothing but gives a dim, blurry picture, as in flatworms and the nautilus.'
+  info: 'Scientists recognize about 10 fundamentally different ways of building an eye. Here are three. <b>Camera:</b> one lens focuses a sharp image onto the retina, as in humans and octopuses. <b>Compound:</b> hundreds of tiny tubes (ommatidia), each seeing one dot of the scene, so the world looks like a mosaic, as in insects. <b>Pit &amp; pinhole:</b> a cup of light-sensitive cells, or a tiny hole with no lens. It gives a dim, blurry picture, as in flatworms and the nautilus.'
 }, {
   k: 'ap',
   kind: 'range',

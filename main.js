@@ -2,7 +2,7 @@ import cat from './animals/cat.js';
 import dragonfly from './animals/dragonfly.js';
 import dragon from './animals/dragonfish.js';
 import falcon from './animals/falcon.js';
-import { fresh, TYPES, COLS } from './engine/simulation.js';
+import { fresh, TYPES, COLS, cost, BUDGET } from './engine/simulation.js';
 import { render, layers } from './engine/rendering.js';
 import { bindControls, sync } from './ui/controls.js';
 import { showResults } from './ui/results.js';
@@ -108,12 +108,19 @@ function save() {
   } catch (e) {}
 }
 function start(d) {
-  if (d && d.cur && KEYS.includes(d.cur) && d.build && TYPES[d.build.type] && COLS[d.build.col - 1]) {
+  if (d && d.cur && KEYS.includes(d.cur) && d.build) {
     cur = d.cur;
-    drafts = d.drafts ?? {};
-    if (drafts.camera) drafts.camera = TYPES.camera.restore(drafts.camera);
-    build = d.build.type === 'camera' ? TYPES.camera.restore(d.build) : d.build;
-    drafts[build.type] = build;
+    // Older snapshots can include retired types or designs over the new budget.
+    const saved = {...d.drafts, [d.build.type]: d.build};
+    for (const [type, eye] of Object.entries(TYPES)) {
+      const draft = saved[type];
+      if (draft?.type !== type || !COLS[draft.col - 1]) continue;
+      const restored = eye.restore ? eye.restore(draft) : draft;
+      if (cost(restored) <= BUDGET) drafts[type] = restored;
+    }
+    build = Object.hasOwn(TYPES, d.build.type)
+      ? drafts[d.build.type] ?? fresh(d.build.type)
+      : drafts.pinhole ?? fresh();
   }
   show();
 }

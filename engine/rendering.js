@@ -101,10 +101,9 @@ function pixels(d, p) {
     d[i + 2] = bl;
   }
 }
-function blurDraw(o, src, r, alpha = 1, dx = 0) {
-  o.globalAlpha = alpha;
+function blurDraw(o, src, r) {
   if (r < .6) {
-    o.drawImage(src, dx, 0);
+    o.drawImage(src, 0, 0);
   } else {
     const s = Math.max(.04, 1 / (1 + r * .9)),
       sw = Math.max(2, Math.round(W * s)),
@@ -114,9 +113,8 @@ function blurDraw(o, src, r, alpha = 1, dx = 0) {
     sc.clearRect(0, 0, W, H);
     sc.drawImage(src, 0, 0, sw, sh);
     o.imageSmoothingEnabled = true;
-    o.drawImage(small, 0, 0, sw, sh, dx, 0, W, H);
+    o.drawImage(small, 0, 0, sw, sh, 0, 0, W, H);
   }
-  o.globalAlpha = 1;
 }
 function mosaic(o, src, A) {
   const cell = Math.round(6 + (1 - Math.min(1, A / .35)) * 12),
