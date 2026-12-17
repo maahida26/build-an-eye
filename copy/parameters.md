@@ -14,7 +14,7 @@ To what degree can your organism **change** its aperture by restricting or expan
 
 ## descriptions.photoreceptorDensity
 
-Photoreceptors are specialized cells that detect light.
+Photoreceptors are **specialized cells that detect light**. Rods and cones are the two main types of photoreceptors in vertebrate eyes. Photoreceptors are also found in ommatidia of compound eyes.
 
 ## descriptions.rodToConeRatio
 
