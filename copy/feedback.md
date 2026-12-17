@@ -20,10 +20,6 @@ Sees red light
 
 Eye position
 
-## LABELS.energy
-
-Energy saved
-
 ## grades.0
 
 Evolution approves
@@ -115,10 +111,6 @@ Try an all-rod eye with a reflective tapetum or add a second visual pigment to d
 ## tips.view
 
 Your eyes point the wrong way for this lifestyle. Think about whether this animal hunts (depth) or needs to see all around.
-
-## tips.energy
-
-Eyes are expensive to grow and run. This animal would do fine with a cheaper eye. Try spending fewer tokens.
 
 ## tips.perfect
 

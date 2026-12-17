@@ -42,7 +42,7 @@ Press Test my eye.
 
 ## home.steps.3.body
 
-You’ll get a score and a tip. Tokens you don’t spend count as energy saved, because eyes are costly to grow, so a cheaper eye can sometimes win. Then see the real animal’s eye.
+You’ll get a score and a tip. Then see the real animal’s eye.
 
 ## home.search
 

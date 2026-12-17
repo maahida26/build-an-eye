@@ -8,13 +8,12 @@ export default {
     bright: .4,
     sharp: .2,
     color: .1,
-    view: .2,
-    energy: .1
+    view: .2
   },
   need: {
     A: .45,
     col: 2,
-    pos: 1
+    pos: 2
   },
   spot: s => s.bright >= .8 && s.A >= .35,
   real: {

@@ -122,9 +122,10 @@ The `score()` function computes factors from 0 to 1 and weights them differently
 - **bright:** 1 if exposure is in the good range, falling off on either side.
 - **sharp:** sharpness divided by the sharpness the animal needs (`need.A`).
 - **color:** color classes divided by what the animal needs (`need.col`).
-- **red:** dragonfish only. 1 if the searchlight is on and the player can see red light. In other habitats bioluminescence only affects the budget and energy score.
+- **red:** dragonfish only. 1 if the searchlight is on and the player can see red light. In other habitats bioluminescence only affects the budget.
 - **view:** how close eye position is to the animal's ideal (`need.pos`).
-- **energy:** unspent tokens, with 25 or more unspent counting as full marks. Eyes are costly, so a cheap eye can score well.
+
+The score is the weighted average of these factors on a 100-point scale. The 45-token budget limits the design. Unspent tokens have no effect on the score.
 
 Grades:
 

@@ -89,29 +89,28 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Review** [Step 1](copy/general.md#L15) — Pick an animal. You’ll see the place where it lives and what it needs to find there.
 - [ ] **Mixed** [Step 2](copy/general.md#L23) — Spend your 45 tokens. Each part of the eye has a price. Sliders cost 1 token per step, buttons show their price, and both eye position and rod-to-cone ratio are free. Each eye type remembers its own design and balance while you try the others.
 - [ ] **Review** [Step 3](copy/general.md#L31) — Watch the scene change. The picture always shows the world through the eye you’re building. Switch to “Through the human eye” to compare it with how you would see the same place.
-- [ ] **Review** [Step 4](copy/general.md#L39) — Press Test my eye. You’ll get a score and a tip. Tokens you don’t spend count as energy saved, because eyes are costly to grow, so a cheaper eye can sometimes win. Then see the real animal’s eye.
+- [ ] **Review** [Step 4](copy/general.md#L39) — Press Test my eye. You’ll get a score and a tip. Then see the real animal’s eye.
 
 ## Feedback after testing
 
-- [ ] **AI** [Dim · other eyes](copy/feedback.md#L79) — Your world is too dark. Try a wider aperture or more photoreceptors.
-- [ ] **AI** [Bright · other eyes](copy/feedback.md#L83) — Your view is washed out. Try a smaller aperture.
-- [ ] **Mixed** [Dim · camera](copy/feedback.md#L87) — Your world is too dark. Try a wider aperture, more aperture variability, a higher rod-to-cone ratio, longer rods or a tapetum lucidum.
-- [ ] **Mixed** [Bright · camera](copy/feedback.md#L91) — Your eye lets in far too much light for this place, so everything washes out. Try a smaller aperture, more aperture variability, a lower rod-to-cone ratio or no tapetum.
-- [ ] **AI** [Detail · camera](copy/feedback.md#L95) — Try higher photoreceptor density. In bright light, a lower rod-to-cone ratio can also sharpen detail.
-- [ ] **AI** [Detail · compound](copy/feedback.md#L99) — Try increasing photoreceptors or switching to a sharper eye type.
-- [ ] **AI** [Detail · pinhole](copy/feedback.md#L103) — Try increasing photoreceptor density or switching to a sharper eye type.
-- [ ] **Review** [Color](copy/feedback.md#L107) — This animal needs more color channels to pick out what matters here.
-- [ ] **AI** [Red light](copy/feedback.md#L111) — Try an all-rod eye with a reflective tapetum or add a second visual pigment to detect the red beam.
-- [ ] **AI** [Searchlight off](copy/feedback.md#L127) — Turn on bioluminescence to light up the shrimp.
-- [ ] **Review** [Eye position](copy/feedback.md#L115) — Your eyes point the wrong way for this lifestyle. Think about whether this animal hunts (depth) or needs to see all around.
-- [ ] **Review** [Energy](copy/feedback.md#L119) — Eyes are expensive to grow and run. This animal would do fine with a cheaper eye. Try spending fewer tokens.
-- [ ] **Review** [No weak factor](copy/feedback.md#L123) — Every part of this eye suits the animal. Nicely done.
-- [ ] **Review** [85–100](copy/feedback.md#L27) — Evolution approves
-- [ ] **Review** [65–84](copy/feedback.md#L31) — A survivor
-- [ ] **Review** [40–64](copy/feedback.md#L35) — Struggling
-- [ ] **Review** [0–39](copy/feedback.md#L39) — Wouldn’t last a day
-- [ ] **Review** [Comparison heading](copy/feedback.md#L63) — The real {animal}’s eye
-- [ ] **Review** [Comparison summary](copy/feedback.md#L67) — Its eye costs {cost} tokens in this game and scores {score}.
+- [ ] **AI** [Dim · other eyes](copy/feedback.md#L75) — Your world is too dark. Try a wider aperture or more photoreceptors.
+- [ ] **AI** [Bright · other eyes](copy/feedback.md#L79) — Your view is washed out. Try a smaller aperture.
+- [ ] **Mixed** [Dim · camera](copy/feedback.md#L83) — Your world is too dark. Try a wider aperture, more aperture variability, a higher rod-to-cone ratio, longer rods or a tapetum lucidum.
+- [ ] **Mixed** [Bright · camera](copy/feedback.md#L87) — Your eye lets in far too much light for this place, so everything washes out. Try a smaller aperture, more aperture variability, a lower rod-to-cone ratio or no tapetum.
+- [ ] **AI** [Detail · camera](copy/feedback.md#L91) — Try higher photoreceptor density. In bright light, a lower rod-to-cone ratio can also sharpen detail.
+- [ ] **AI** [Detail · compound](copy/feedback.md#L95) — Try increasing photoreceptors or switching to a sharper eye type.
+- [ ] **AI** [Detail · pinhole](copy/feedback.md#L99) — Try increasing photoreceptor density or switching to a sharper eye type.
+- [ ] **Review** [Color](copy/feedback.md#L103) — This animal needs more color channels to pick out what matters here.
+- [ ] **AI** [Red light](copy/feedback.md#L107) — Try an all-rod eye with a reflective tapetum or add a second visual pigment to detect the red beam.
+- [ ] **AI** [Searchlight off](copy/feedback.md#L119) — Turn on bioluminescence to light up the shrimp.
+- [ ] **Review** [Eye position](copy/feedback.md#L111) — Your eyes point the wrong way for this lifestyle. Think about whether this animal hunts (depth) or needs to see all around.
+- [ ] **Review** [No weak factor](copy/feedback.md#L115) — Every part of this eye suits the animal. Nicely done.
+- [ ] **Review** [85–100](copy/feedback.md#L23) — Evolution approves
+- [ ] **Review** [65–84](copy/feedback.md#L27) — A survivor
+- [ ] **Review** [40–64](copy/feedback.md#L31) — Struggling
+- [ ] **Review** [0–39](copy/feedback.md#L35) — Wouldn’t last a day
+- [ ] **Review** [Comparison heading](copy/feedback.md#L59) — The real {animal}’s eye
+- [ ] **Review** [Comparison summary](copy/feedback.md#L63) — Its eye costs {cost} tokens in this game and scores {score}.
 
 ## Controls, readouts and navigation
 
@@ -150,11 +149,11 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Review** [Sharpness](copy/general.md#L83) — Razor sharp / Clear / Soft and blurry / Very blurry
 - [ ] **Review** [Color](copy/general.md#L99) — Shades of gray / 2 color channels / 3 color channels / 4, including UV / 5 or more, including UV / (extra pigment for red light)
 - [ ] **Review** [Readout headings and view](copy/general.md#L51) — Light / Sharpness / Color / View / {field}° around, {overlap}° with depth
-- [ ] **Review** [Score factors](copy/feedback.md#L3) — Light level / Sharpness / Color / Sees red light / Eye position / Energy saved
-- [ ] **Review** [Ratio caption](copy/feedback.md#L43) — Rods : cones
-- [ ] **Review** [Position descriptions](copy/feedback.md#L47) — Facing forward / All around / Partly forward, partly sideways
-- [ ] **Review** [Score](copy/feedback.md#L59) — {score}/ 100
-- [ ] **Review** [Actions](copy/feedback.md#L71) — See through the real eye / Try another animal
+- [ ] **Review** [Score factors](copy/feedback.md#L3) — Light level / Sharpness / Color / Sees red light / Eye position
+- [ ] **Review** [Ratio caption](copy/feedback.md#L39) — Rods : cones
+- [ ] **Review** [Position descriptions](copy/feedback.md#L43) — Facing forward / All around / Partly forward, partly sideways
+- [ ] **Review** [Score](copy/feedback.md#L55) — {score}/ 100
+- [ ] **Review** [Actions](copy/feedback.md#L67) — See through the real eye / Try another animal
 
 ## Search metadata
 

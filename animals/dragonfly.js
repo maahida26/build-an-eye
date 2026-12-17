@@ -8,8 +8,7 @@ export default {
     bright: .25,
     sharp: .2,
     color: .2,
-    view: .25,
-    energy: .1
+    view: .25
   },
   need: {
     A: .3,
