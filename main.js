@@ -1,5 +1,5 @@
 import { inline, blocks, plain } from './ui/markdown.js';
-import { home, ui } from './ui/copy.js';
+import { home, survey, ui } from './ui/copy.js';
 import cat from './animals/cat.js';
 import dragonfly from './animals/dragonfly.js';
 import dragon from './animals/dragonfish.js';
@@ -8,13 +8,11 @@ import { fresh, TYPES, COLS, cost, BUDGET, DENSITY_MAX, RECEPTOR_MAX } from './e
 import { render, layers } from './engine/rendering.js';
 import { bindControls, sync } from './ui/controls.js';
 import { showResults } from './ui/results.js';
-const ANIMALS = {
-  cat,
-  dragonfly,
-  dragon,
-  falcon
-};
+import { createProgress } from './engine/progress.js';
+
+const ANIMALS = { cat, falcon, dragonfly, dragon };
 const KEYS = Object.keys(ANIMALS);
+const progress = createProgress(KEYS);
 const $ = id => document.getElementById(id);
 let cur = 'cat',
   build = fresh(),
@@ -40,11 +38,37 @@ function update(next) {
 bindControls(() => build, update, type => {
   if (type !== build.type) update(drafts[type] ?? fresh(type));
 });
-$('test').onclick = () => showResults(ANIMALS[cur], build, preset => {
+function resetRound() {
+  drafts = {};
+  build = fresh();
+  mode = 'eye';
+  $('result').hidden = true;
+  $('actions').hidden = true;
+  document.querySelectorAll('#controls details[open]').forEach(detail => detail.open = false);
+}
+
+$('test').onclick = () => {
+  showResults(ANIMALS[cur], build, cur === KEYS.at(-1));
+  progress.grade(cur);
+};
+$('tryreal').onclick = () => {
   mode = 'eye';
   syncMode();
-  update(preset);
-});
+  update({ ...ANIMALS[cur].real });
+  $('view').scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
+$('retry').onclick = () => {
+  progress.retry(cur);
+  resetRound();
+  show();
+};
+$('next').onclick = () => {
+  location.hash = KEYS[KEYS.indexOf(cur) + 1] ?? 'survey';
+};
+$('start').onclick = () => {
+  if (progress.action === 'replay') progress.restart();
+  location.hash = progress.destination;
+};
 
 /* ---------- home ---------- */
 document.title = plain(home.title);
@@ -87,39 +111,55 @@ $('viewmode').addEventListener('click', e => {
 function syncMode() {
   $('viewmode').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === mode));
 }
+/* ---------- exit survey ---------- */
+$('surveyBack').innerHTML = inline(ui.back);
+$('surveyTitle').innerHTML = inline(survey.title);
+$('question').innerHTML = inline(survey.question);
+survey.answers.forEach((answer, index) => {
+  const choice = document.createElement('button');
+  const letter = 'ABCD'[index];
+  choice.innerHTML = `<b>${letter}:</b> <span>${inline(answer)}</span>`;
+  choice.onclick = () => {
+    progress.finish();
+    $('surveyFeedback').innerHTML = inline(letter === 'D' ? survey.correct : survey.incorrect);
+    $('surveyFeedback').hidden = false;
+    location.hash = '';
+  };
+  $('answers').append(choice);
+});
+
 /* ---------- screens ---------- */
 function show() {
   const h = location.hash.slice(1);
-  if (KEYS.includes(h)) {
-    if (h !== cur) {
-      cur = h;
-      drafts = {};
-      build = fresh();
-    }
+  const playing = KEYS.includes(h);
+  const surveying = h === 'survey';
+  $('home').hidden = playing || surveying;
+  $('play').hidden = !playing;
+  $('survey').hidden = !surveying;
+  if (playing || surveying) $('surveyFeedback').hidden = true;
+
+  if (playing) {
+    if (cur !== h) resetRound();
+    cur = h;
+    progress.enter(cur);
     const A = ANIMALS[cur];
     $('pname').innerHTML = inline(A.name);
     $('eyebtn').innerHTML = inline(ui.eye(A.short));
     $('pintro').innerHTML = blocks(A.intro);
-    $('home').hidden = true;
-    $('play').hidden = false;
-    $('result').hidden = true;
-    mode = 'eye';
     syncMode();
-    sync(build, ANIMALS[cur]);
+    sync(build, A);
     queue();
-    scrollTo(0, 0);
   } else {
-    // Leaving a round also clears drafts if the same animal is picked again.
-    drafts = {};
-    build = fresh();
-    $('home').hidden = false;
-    $('play').hidden = true;
+    resetRound();
+    if (surveying) $('question').focus({preventScroll: true});
+    else $('start').innerHTML = inline(home[progress.action]);
   }
+  scrollTo(0, 0);
   save();
 }
-$('back').addEventListener('click', () => {
+$('back').onclick = $('surveyBack').onclick = () => {
   location.hash = '';
-});
+};
 addEventListener('hashchange', show);
 function save() {
   try {

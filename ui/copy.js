@@ -48,7 +48,7 @@ export const results = {
   summary: (cost, score) => fill(feedback.results.summary, {cost, score})
 };
 
-export const { home } = general;
+export const { home, survey } = general;
 const labels = general.ui;
 export const ui = {
   ...labels,

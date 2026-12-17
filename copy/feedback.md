@@ -68,9 +68,9 @@ Its eye costs {cost} tokens in this game and scores {score}.
 
 See through the real eye
 
-## results.again
+## results.next
 
-Try another animal
+Next animal
 
 ## tips.dim
 
@@ -155,3 +155,11 @@ Tetrachromat
 ## results.colorNames.5
 
 5+
+
+## results.retry
+
+Retry
+
+## results.exit
+
+Yay! Exit survey

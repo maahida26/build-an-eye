@@ -2,7 +2,7 @@
 
 ## cat.name
 
-Cat
+Domestic cat
 
 ## cat.short
 

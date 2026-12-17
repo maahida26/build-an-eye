@@ -8,8 +8,8 @@ The game uses native JavaScript modules and Canvas. No install or build step is 
 
 ## What the player sees
 
-1. **Home screen:** the title, a four-step "How to play" section explaining the tokens, and four animal cards with thumbnail pictures of each habitat.
-2. **Animal screen:** reached by clicking a card. The URL hash changes to `#cat`, `#dragonfly`, `#dragon` or `#falcon`, so each animal can be linked to directly.
+1. **Home screen** — Start begins with the domestic cat, followed by the peregrine falcon, dragonfly and stoplight loosejaw dragonfish. Cards remain available for direct access. Keep playing resumes the current level with a fresh design, or the next unfinished level after a grade.
+2. **Animal screen** — The URL hash changes to `#cat`, `#falcon`, `#dragonfly` or `#dragon`, so each animal can be linked to directly.
    - A large picture of the habitat with two view buttons: **"Through the [animal]'s eye"** (the player's design) and **"Through the human eye"** (for comparison).
    - Four readout tiles under the picture: Light, Sharpness, Color, View.
    - The control panel with the token meter (tokens left out of 45) and all the eye parameters. Each parameter has a "What is this?" dropdown with the biology description.
@@ -18,7 +18,10 @@ The game uses native JavaScript modules and Canvas. No install or build step is 
    - The score out of 100, a grade, whether the animal found its target, and a bar for each scoring factor.
    - A tip about the weakest factor.
    - A card about the real animal's eye: its settings, its token cost and score, and facts about it.
-   - A "See through the real eye" button, which loads the real settings into the controls, and a "Try another animal" button.
+   - Any grade completes the level. See through the real eye loads the reference settings. Retry resets the current level, including all its drafts. Next animal advances one level.
+4. **Exit survey** — The last level links to `#survey`. After all four grades the home button reads Take exit survey. Choosing an answer returns home with feedback. Play again clears progress and starts the cat level.
+
+`engine/progress.js` stores the current and completed level IDs and a survey completion flag in browser local storage under `build-an-eye.progress.v1`. The answer and correctness are never stored. If storage is unavailable, progress lasts until the page reloads.
 
 Changing any control hides the results, because the design has changed and needs testing again.
 
@@ -28,10 +31,10 @@ Changing any control hides the results, because the design has changed and needs
 
 | Key (URL hash) | Animal | Habitat | Light level `L` | Target to find |
 |---|---|---|---|---|
-| `cat` | Cat | Backyard at night | 0.12 | Mouse hiding by the fence |
+| `cat` | Domestic cat | Backyard at night | 0.12 | Mouse hiding by the fence |
+| `falcon` | Peregrine falcon | High above farmland | 1.0 | Tiny pigeon far below |
 | `dragonfly` | Dragonfly | Sunny pond | 1.0 | Gnats, some at the far edges of the view |
 | `dragon` | Stoplight loosejaw dragonfish | Deep sea | 0.05 | Shrimp visible only in its red searchlight |
-| `falcon` | Peregrine falcon | High above farmland | 1.0 | Tiny pigeon far below |
 
 The dragonfly replaced a box jellyfish that was in the first version.
 

@@ -45,7 +45,7 @@ function answerRows(animal) {
   return rows;
 }
 
-export function showResults(A, build, loadPreset) {
+export function showResults(A, build, last) {
   const r = score(A, build),
     R = A.real,
     rs = score(A, R).total;
@@ -65,23 +65,14 @@ export function showResults(A, build, loadPreset) {
     <p>${inline(results.summary(cost(R), rs))}</p>
     <ul>${list.map(([a, b]) => `<li><b>${inline(a)}:</b> ${inline(b)}</li>`).join('')}</ul>
     ${A.facts.map(blocks).join('')}
-    <div class="btns"><button id="tryreal">${inline(results.tryReal)}</button><button id="again">${inline(results.again)}</button></div>
   </div>`;
   $('result').hidden = false;
   $('result').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   });
-  $('tryreal').onclick = () => {
-    loadPreset({
-      ...R
-    });
-    $('view').scrollIntoView({
-      behavior: 'smooth',
-      block: 'center'
-    });
-  };
-  $('again').onclick = () => {
-    location.hash = '';
-  };
+  $('tryreal').innerHTML = inline(results.tryReal);
+  $('retry').innerHTML = inline(results.retry);
+  $('next').innerHTML = inline(last ? results.exit : results.next);
+  $('actions').hidden = false;
 }

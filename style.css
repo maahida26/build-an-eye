@@ -92,3 +92,32 @@ details p{margin:6px 0 0}
 .how li p:first-of-type, #pintro p:first-child, .tip p:first-child {margin-top:0}
 .how li p:last-child, #pintro p:last-child, .tip p:last-child {margin-bottom:0}
 .seg:has(button[data-k="col"]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+
+.banner-row {display:flex;align-items:center;justify-content:space-between;gap:12px}
+#home header {color:light-dark(#fff,#102524)}
+#start, #next {
+  background:var(--acc);color:#25170f;border:0;border-radius:999px;
+  min-height:48px;padding:10px 24px;font:600 20px/1.2 Fredoka,system-ui,sans-serif;
+}
+#start {flex:none;max-width:50%}
+#start:focus-visible, #next:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+#start:hover, #next:hover {filter:brightness(1.08)}
+#actions {align-items:center;gap:12px;margin-top:22px}
+#actions #tryreal {color:light-dark(#fff,#102524)}
+#next {margin-left:auto}
+#survey {max-width:780px;padding-block:28px}
+#survey .box {margin-top:24px;padding:clamp(18px,4vw,40px)}
+#surveyTitle {font-size:20px;color:var(--sup)}
+#question {font-size:clamp(26px,4vw,36px);line-height:1.15;margin:12px 0 24px}
+#answers {display:grid;gap:12px}
+#answers button {
+  display:flex;align-items:baseline;gap:14px;text-align:left;
+  background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:16px;
+}
+#answers b {flex:none;color:var(--sup);font:600 21px Fredoka,system-ui,sans-serif}
+#answers button:hover {border-color:var(--sup)}
+#surveyFeedback {background:var(--card);border-radius:12px;padding:16px;font-weight:700;margin-bottom:0}
+@media (max-width:560px) {
+  #start {font-size:17px;padding:9px 15px}
+  #actions button {flex:1 1 100%}
+}

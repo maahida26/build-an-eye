@@ -175,3 +175,51 @@ Rod to cone ratio {rods} : {cones}
 ## ui.token
 
 {count} token
+
+## home.start
+
+Start
+
+## home.resume
+
+Keep playing
+
+## home.survey
+
+Take exit survey
+
+## home.replay
+
+Play again
+
+## survey.title
+
+Exit survey
+
+## survey.question
+
+Why is there no singular perfect eye?
+
+## survey.answers.0
+
+Different eyes are suited for different environments
+
+## survey.answers.1
+
+Different eye features have different energetic costs
+
+## survey.answers.2
+
+There’s a constant tradeoff between sensitivity (the amount of light an eye captures) and acuity (the resolution of the image)
+
+## survey.answers.3
+
+All of the above
+
+## survey.correct
+
+Correct! D: All of the above.
+
+## survey.incorrect
+
+The correct answer is D: All of the above.

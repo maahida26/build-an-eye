@@ -16,9 +16,13 @@
 
 <section id="home">
   <header><div class="wrap">
-    <h1 id="title"></h1>
+    <div class="banner-row">
+      <h1 id="title"></h1>
+      <button id="start"></button>
+    </div>
     <div id="intro"></div>
   </div></header>
+  <div class="wrap" role="status"><p id="surveyFeedback" hidden></p></div>
   <div class="wrap how">
     <h2 id="how"></h2>
     <ol id="steps"></ol>
@@ -51,6 +55,19 @@
 
 
     <div id="result" hidden></div>
+    <div class="btns" id="actions" hidden>
+      <button id="tryreal"></button>
+      <button id="retry"></button>
+      <button id="next"></button>
+    </div>
+  </div>
+</section>
+<section id="survey" class="wrap" hidden>
+  <button class="back" id="surveyBack"></button>
+  <div class="box">
+    <h2 id="surveyTitle"></h2>
+    <h3 id="question" tabindex="-1"></h3>
+    <div id="answers" role="group" aria-labelledby="question"></div>
   </div>
 </section>
 <script type="module" src="main.js"></script>

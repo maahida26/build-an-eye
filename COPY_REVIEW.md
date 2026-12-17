@@ -30,7 +30,7 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 
 ### Cat
 
-- [ ] **Review** [name](copy/animals.md#L3) — Cat
+- [ ] **User** [name](copy/animals.md#L3) — Domestic cat
 - [ ] **Review** [short](copy/animals.md#L7) — cat
 - [ ] **Review** [sub](copy/animals.md#L11) — A backyard by moonlight
 - [ ] **Review** [intro](copy/animals.md#L15) — Night has fallen over the backyard. Somewhere by the fence, a mouse is creeping through the grass. Design an eye that can find it by moonlight.
@@ -153,8 +153,15 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Review** [Ratio caption](copy/feedback.md#L39) — Rods : cones
 - [ ] **Review** [Position descriptions](copy/feedback.md#L43) — Facing forward / All around / Partly forward, partly sideways
 - [ ] **Review** [Score](copy/feedback.md#L55) — {score}/ 100
-- [ ] **Review** [Actions](copy/feedback.md#L67) — See through the real eye / Try another animal
+- [ ] **Review** [Actions](copy/feedback.md#L67) — See through the real eye / Next animal
 
 ## Search metadata
 
 - [ ] **Review** [claude:search](copy/general.md#L47) — An educational eye-design game. Pick a cat, dragonfly, stoplight loosejaw dragonfish or peregrine falcon, spend 45 tokens on aperture, aperture variability, rods and cones, rod length, color vision, eye position, tapetum lucidum and eye type, then see the animal's habitat through the eye you built. It scores how well the eye suits the animal and shows the real animal's eye. Like a biology simulation or vision sandbox.
+
+## Progression and exit survey
+
+- [x] **User** [Home actions](copy/general.md#L179) — Start / Keep playing / Take exit survey / Play again
+- [x] **User** [Results actions](copy/feedback.md#L159) — Retry / Yay! Exit survey
+- [x] **User** [Survey question and choices](copy/general.md#L199) — Why is there no singular perfect eye?
+- [ ] **AI** [Survey feedback](copy/general.md#L219) — Correct! D: All of the above. / The correct answer is D: All of the above.
