@@ -2,7 +2,7 @@
 
 ## cat.name
 
-Domestic cat
+Cat
 
 ## cat.short
 
@@ -54,19 +54,7 @@ The shrimp stayed hidden in the dark.
 
 ## dragonfish.facts.0
 
-Almost no deep-sea animals can see red light, so the loosejaw’s red searchlight works like a sniper scope: it lights up prey that never notices.
-
-## dragonfish.facts.1
-
-Its retina is made of rods, and very long ones, to catch every scrap of light. It uses huge pupils and a reflective layer behind the retina too.
-
-## dragonfish.facts.2
-
-Like most fish, its pupils barely change size. It breaks the cone rule too. It sees red with almost no cones, using extra rod pigments plus a pigment made from chlorophyll, probably taken from the tiny copepods it eats.
-
-## dragonfish.facts.3
-
-Its eyes sit on the sides of its head, angled slightly forward.
+Since red wavelengths don’t reach the deep sea from the surface, most deep sea creatures can’t detect red light. The loosejaw takes advantage of this, using its red photophores to illuminate unsuspecting prey. While it does not have any cones, it does have a chlorophyll-derived pigment incorporated into its retinas that allows it to absorb red wavelengths. The loosejaw has a multibank retina, or multiple rod layers stacked on top of each other, to increase its sensitivity, or ability to detect light. It also has a tapetum lucidum for the same purpose. 
 
 ## dragonfly.name
 
@@ -122,19 +110,7 @@ The pigeon is just a blur among the fields.
 
 ## falcon.facts.0
 
-Peregrines have some of the sharpest eyes of any animal, with a retina packed with cones.
-
-## falcon.facts.1
-
-Each eye has two foveae (spots of extra-sharp vision): one looking sideways and one looking forward.
-
-## falcon.facts.2
-
-With four cone types, including one sensitive to violet and ultraviolet, birds see colors we cannot, including UV patterns on feathers.
-
-## falcon.facts.3
-
-Birds can widen and narrow their pupils quickly, even by choice. Its eyes face partly forward, giving enough overlap to judge depth while still seeing wide. As a daytime hunter, it has no tapetum.
+Peregrine falcons have very sharp eyes, with four different cones granting them both color and UV vision. Each of their eyes has two foveae, or specialized regions in their retina that have greater acuity, with one looking sideways and the other looking forwards. It’s a daytime hunter so it lacks adaptations like the tapetum lucidum since it doesn’t need to improve its dim light vision.
 
 ## cat.answer.ap
 
