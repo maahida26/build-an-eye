@@ -1,5 +1,6 @@
+import { eyes } from '../ui/copy.js';
 export default {
-  n: 'Pit & pinhole',
+  n: eyes.pinhole,
   cost: 2,
   gather: .15,
   sharp: .12,

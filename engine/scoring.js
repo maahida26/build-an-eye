@@ -1,12 +1,4 @@
 import { stats, cost, BUDGET } from './simulation.js';
-export const LABELS = {
-  bright: 'Light level',
-  sharp: 'Sharpness',
-  color: 'Color',
-  red: 'Sees red light',
-  view: 'Eye position',
-  energy: 'Energy saved'
-};
 export function score(A, b) {
   const s = stats(b, A.L),
     n = A.need;

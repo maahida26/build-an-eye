@@ -1,3 +1,4 @@
+import { colors } from '../ui/copy.js';
 import pinhole from '../eyes/pinhole.js';
 import compound from '../eyes/compound.js';
 import camera from '../eyes/camera.js';
@@ -7,27 +8,7 @@ export const TYPES = {
   camera
 };
 export const BUDGET = 50;
-export const COLS = [{
-  n: 'Mono',
-  cost: 0,
-  full: 'Monochromacy'
-}, {
-  n: 'Di',
-  cost: 4,
-  full: 'Dichromacy'
-}, {
-  n: 'Tri',
-  cost: 8,
-  full: 'Trichromacy'
-}, {
-  n: 'Tetra',
-  cost: 12,
-  full: 'Tetrachromacy'
-}, {
-  n: '5 or more',
-  cost: 16,
-  full: 'Five or more color classes'
-}];
+export const COLS = [0, 4, 8, 12, 16].map((cost, i) => ({ ...colors[i], cost }));
 export const cost = b => b.ap + b.vr + (b.density ?? (b.rods + b.cones)) + b.len + COLS[b.col - 1].cost + (b.tap ? 6 : 0) + TYPES[b.type].cost;
 export const fresh = (type = 'pinhole') => ({
   type,

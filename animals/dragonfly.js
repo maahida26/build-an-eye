@@ -1,11 +1,9 @@
+import { dragonfly as copy } from '../ui/copy.js';
 import { W, H, rng, circ, ell, glow, vgrad } from '../engine/rendering.js';
 export default {
-  name: 'Dragonfly',
-  short: 'dragonfly',
-  sub: 'A sunny pond',
+  ...copy,
   L: 1,
   draw,
-  intro: 'It’s a bright summer afternoon over the pond. Gnats and flies are darting around, some right at the edges of your view. A dragonfly catches its prey in midair, so it needs to see in almost every direction at once.',
   w: {
     bright: .25,
     sharp: .2,
@@ -19,8 +17,6 @@ export default {
     pos: 10
   },
   spot: s => s.A >= .25 && s.bright >= .7 && s.fov >= 264,
-  yes: 'You spotted the gnat swarm at the edge of your view and snatched one out of the air.',
-  no: 'The gnats at the edge of your view went unnoticed.',
   real: {
     type: 'compound',
     ap: 7,
@@ -32,7 +28,6 @@ export default {
     tap: 0,
     pos: 10
   },
-  facts: ['A dragonfly’s two compound eyes are enormous. Each can have tens of thousands of ommatidia, and together they wrap around almost the whole head, giving nearly 360° vision.', 'Insects don’t have rods and cones. Their photoreceptors work differently, but in this game they count as cones because they give color and detail in bright light.', 'Dragonflies carry an unusually large number of opsin genes, many more than humans have, including ones for ultraviolet light. That puts them well beyond tetrachromacy, and their color vision may be richer than any bird’s.', 'Their pupils can’t change size, but they also have three tiny simple eyes (ocelli) on top of the head that help them stay level in flight.']
 };
 function draw(c, l) {
   const R = rng(9),

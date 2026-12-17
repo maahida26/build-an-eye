@@ -88,3 +88,7 @@ details p{margin:6px 0 0}
   color: var(--mute);
   margin-top: -6px;
 }
+#home header #intro {max-width:60ch;font-size:17px}
+.how li p:first-of-type, #pintro p:first-child, .tip p:first-child {margin-top:0}
+.how li p:last-child, #pintro p:last-child, .tip p:last-child {margin-bottom:0}
+#bioInfo p {margin-top:6px}

@@ -1,11 +1,9 @@
+import { cat as copy } from '../ui/copy.js';
 import { W, H, rng, circ, ell, glow, vgrad } from '../engine/rendering.js';
 export default {
-  name: 'Cat',
-  short: 'cat',
-  sub: 'A backyard by moonlight',
+  ...copy,
   L: .12,
   draw,
-  intro: 'Night has fallen over the backyard. Somewhere by the fence, a mouse is creeping through the grass. Design an eye that can find it by moonlight.',
   w: {
     bright: .4,
     sharp: .2,
@@ -19,8 +17,6 @@ export default {
     pos: 1
   },
   spot: s => s.bright >= .8 && s.A >= .35,
-  yes: 'You spotted the mouse by the fence. Pounce!',
-  no: 'The mouse slipped away into the dark grass.',
   real: {
     type: 'camera',
     ap: 8,
@@ -32,7 +28,6 @@ export default {
     tap: 1,
     pos: 2
   },
-  facts: ['Slit pupils open into huge circles at night and narrow to thin slits in sunlight. Their size can change far more than a human pupil’s can.', 'The retina is packed with rods, and a tapetum lucidum bounces light back through them. That is the source of the green eyeshine.', 'Cats have two cone types, so they are dichromats: they see blues and yellows well but mix up reds and greens.', 'Eyes face forward for strong depth perception, which is ideal for judging a pounce.']
 };
 function draw(c, l) {
   if (l !== 'base') return;

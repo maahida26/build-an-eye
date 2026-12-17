@@ -1,11 +1,9 @@
+import { falcon as copy } from '../ui/copy.js';
 import { W, rng, circ, ell, glow, vgrad } from '../engine/rendering.js';
 export default {
-  name: 'Peregrine falcon',
-  short: 'falcon',
-  sub: 'High above farmland',
+  ...copy,
   L: 1,
   draw,
-  intro: 'You’re circling high above the fields in blazing sun. Far below, a pigeon is flying. Spot it, then judge the distance for a dive at over 300 km/h.',
   w: {
     sharp: .4,
     bright: .2,
@@ -19,8 +17,6 @@ export default {
     pos: 5
   },
   spot: s => s.A >= .8 && s.bright >= .7,
-  yes: 'You spotted the pigeon far below. Time to dive!',
-  no: 'The pigeon is just a blur among the fields.',
   real: {
     type: 'camera',
     ap: 4,
@@ -32,7 +28,6 @@ export default {
     tap: 0,
     pos: 5
   },
-  facts: ['Peregrines have some of the sharpest eyes of any animal, with a retina packed with cones.', 'Each eye has two foveae (spots of extra-sharp vision): one looking sideways and one looking forward.', 'With four cone types, including one sensitive to violet and ultraviolet, birds see colors we cannot, including UV patterns on feathers.', 'Birds can widen and narrow their pupils quickly, even by choice. Its eyes face partly forward, giving enough overlap to judge depth while still seeing wide. As a daytime hunter, it has no tapetum.']
 };
 function draw(c, l) {
   const R = rng(5),

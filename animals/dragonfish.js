@@ -1,11 +1,9 @@
+import { dragonfish as copy } from '../ui/copy.js';
 import { W, H, rng, circ, ell, glow, vgrad } from '../engine/rendering.js';
 export default {
-  name: 'Stoplight loosejaw dragonfish',
-  short: 'dragonfish',
-  sub: 'The deep sea, 1,000 m down',
+  ...copy,
   L: .05,
   draw,
-  intro: 'No sunlight reaches this deep. The only light comes from glowing animals, mostly blue. Your dragonfish has a secret: an organ under its eye that shines a red searchlight. Can your eye see what that beam lights up?',
   w: {
     bright: .4,
     red: .3,
@@ -18,8 +16,6 @@ export default {
     pos: 6
   },
   spot: s => s.pig >= 2 && s.E >= .4,
-  yes: 'You caught the shrimp in your red searchlight. It never saw you coming.',
-  no: 'The shrimp in your red beam stayed invisible to you.',
   real: {
     type: 'camera',
     ap: 10,
@@ -31,7 +27,6 @@ export default {
     tap: 1,
     pos: 6
   },
-  facts: ['Almost no deep-sea animals can see red light, so the loosejaw’s red searchlight works like a sniper scope: it lights up prey that never notices.', 'Its retina is made of rods, and very long ones, to catch every scrap of light. It uses huge pupils and a reflective layer behind the retina too.', 'Like most fish, its pupils barely change size. It breaks the cone rule too. It sees red with almost no cones, using extra rod pigments plus a pigment made from chlorophyll, probably taken from the tiny copepods it eats.', 'Its eyes sit on the sides of its head, angled slightly forward.']
 };
 function shrimp(c, x, y, col, hi) {
   for (let i = 0; i < 7; i++) {

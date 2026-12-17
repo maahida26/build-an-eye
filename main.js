@@ -1,3 +1,5 @@
+import { inline, blocks, plain } from './ui/markdown.js';
+import { home, ui, parameters } from './ui/copy.js';
 import cat from './animals/cat.js';
 import dragonfly from './animals/dragonfly.js';
 import dragon from './animals/dragonfish.js';
@@ -45,7 +47,28 @@ $('test').onclick = () => showResults(ANIMALS[cur], build, preset => {
 });
 
 /* ---------- home ---------- */
-$('cards').innerHTML = KEYS.map(k => `<button class="card" data-a="${k}"><canvas width="400" height="240" data-s="${k}"></canvas><div><h2>${ANIMALS[k].name}</h2><p>${ANIMALS[k].sub}</p></div></button>`).join('');
+document.title = plain(home.title);
+$('search').content = plain(home.search);
+$('title').innerHTML = inline(home.title);
+$('intro').innerHTML = blocks(home.intro);
+$('how').innerHTML = inline(home.how);
+for (const step of home.steps) {
+  const item = document.createElement('li');
+  item.innerHTML = `<b>${inline(step.title)}</b>${blocks(step.body)}`;
+  $('steps').append(item);
+}
+
+$('back').innerHTML = inline(ui.back);
+$('viewmode').setAttribute('aria-label', plain(ui.viewGroup));
+$('human').innerHTML = inline(ui.human);
+$('view').setAttribute('aria-label', plain(ui.canvas));
+$('balance').innerHTML = inline(ui.balance(BUDGET));
+$('test').innerHTML = inline(ui.test);
+$('bioLabel').innerHTML = inline(parameters.bioluminescence.label);
+$('bioHelp').innerHTML = inline(ui.help);
+$('bioInfo').innerHTML = blocks(parameters.bioluminescence.info);
+
+$('cards').innerHTML = KEYS.map(k => `<button class="card" data-a="${k}"><canvas width="400" height="240" data-s="${k}"></canvas><div><h2>${inline(ANIMALS[k].name)}</h2><p>${inline(ANIMALS[k].sub)}</p></div></button>`).join('');
 document.querySelectorAll('.card canvas').forEach(cv => {
   const c = cv.getContext('2d'),
     l = layers(ANIMALS[cv.dataset.s]);
@@ -77,9 +100,10 @@ function show() {
       build = fresh();
     }
     const A = ANIMALS[cur];
-    $('pname').textContent = A.name;
-    $('eyebtn').textContent = `Through the ${A.short}’s eye`;
-    $('pintro').textContent = A.intro;
+    $('pname').innerHTML = inline(A.name);
+    $('eyebtn').innerHTML = inline(ui.eye(A.short));
+    $('pintro').innerHTML = blocks(A.intro);
+    $('bioluminescence').hidden = A !== dragon;
     $('home').hidden = true;
     $('play').hidden = false;
     $('result').hidden = true;

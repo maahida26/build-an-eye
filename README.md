@@ -150,15 +150,43 @@ Insects have no rods or cones. In the game, the dragonfly's photoreceptors count
 
 ---
 
+## Editing the game text
+
+Open a file in [copy/](copy/), edit the text below its `##` heading, save and refresh the game. No rebuild is needed.
+
+| File | What to edit |
+|---|---|
+| [parameters.md](copy/parameters.md) | Every “What is this?” description, parameter labels, slider endpoints and eye and color options |
+| [animals.md](copy/animals.md) | Names, habitats, missions, success and failure messages and facts |
+| [feedback.md](copy/feedback.md) | Grades, tips, scoring labels and real-eye comparisons |
+| [general.md](copy/general.md) | Home page, instructions, buttons, readouts, accessibility labels and metadata |
+
+Keep the `##` headings and placeholders such as `{animal}` intact. The headings identify each field, including numbered items such as `cat.facts.0`. You can edit the text without quotes or JavaScript escaping.
+
+```markdown
+## descriptions.aperture
+
+The **aperture** controls how much *light* enters the eye.
+
+- First point
+- Second point
+```
+
+Use `**bold**`, `*italic*` or `***both***`. For descriptions, introductions, instructions, facts and tips, blank lines separate paragraphs and lines beginning with `- ` make bullet lists. Keep labels and buttons to a single line. Use Markdown when pasting formatted text. Raw HTML displays literally.
+
+The camera ratio uses `{rods} {cones}` to combine the two separate descriptions in `parameters.md`. You can replace that whole expression with independent wording. Compound eyes share the aperture and photoreceptor density descriptions.
+
+[COPY_REVIEW.md](COPY_REVIEW.md) tracks editorial decisions. The game loads the four Markdown files through `ui/copy.js` and renders the supported formatting with `ui/markdown.js`.
+
 ## Code map
 
 - `index.html` and `style.css` hold the page structure and responsive styles.
 - `main.js` registers animals, handles URL hashes, drafts and optional Claude hot snapshots, and schedules rendering.
-- `animals/*.js` each define one habitat drawing, its objective, scoring weights, real eye and facts. Import a new animal in `main.js` and add its URL key to `ANIMALS`.
+- `animals/*.js` each define one habitat drawing, its objective, scoring weights, real eye and facts. Add its text to `copy/animals.md`. Import a new animal in `main.js` and add its URL key to `ANIMALS`.
 - `eyes/*.js` define base cost, optical properties, available parameter keys, optional control overrides and drawing effects. Register new types in `engine/simulation.js` and update the eye type description.
 - `engine/simulation.js` holds defaults, costs and vision math. Keep real presets within budget when changing costs.
 - `engine/rendering.js` caches scene layers and applies visual effects. `engine/scoring.js` evaluates the design.
-- `ui/controls.js` defines shared biology descriptions and builds the panel and readouts. `ui/results.js` handles grades, tips and comparisons.
+- `ui/controls.js` builds the panel and readouts. `ui/results.js` handles grades, tips and comparisons.
 
 ## History of requests so far
 
