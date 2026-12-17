@@ -2,7 +2,7 @@
 
 An educational web game about how eyes are adapted to the places animals live. The player picks an animal, lands in its habitat, spends 50 tokens designing an eye, and sees the habitat redrawn through that eye. Then they test the design, get a score with a tip, and compare it with the real animal's eye.
 
-Everything is in **one file, `index.html`** (HTML, CSS and plain JavaScript, no build step and no libraries). To run it, open `index.html` in any modern browser by double-clicking it. Nothing needs installing, and it works offline except for the two Google Fonts (Fredoka and Nunito), which fall back to system fonts.
+The game uses native JavaScript modules and Canvas. No install or build step is needed. From the project folder run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the game](http://127.0.0.1:8000/). Opening the HTML directly can block module loading. Only the optional Google Fonts need internet access.
 
 ---
 
@@ -51,7 +51,11 @@ The dragonfly replaced a box jellyfish that was in the first version.
 | Eye position | Slider 0 (facing forward) to 10 (on the sides) | Free (a trade-off) |
 | Tapetum lucidum | Buttons | None 0, Yes 6 |
 
-Everything at maximum adds up to well over 50, which forces trade-offs. The game won't let the player go over budget: sliders stop at the remaining amount, and buttons the player can't afford are greyed out.
+Each eye type has its own draft and 50-token budget for the current animal. Switching types restores the corresponding settings, even when the previous design has spent all 50 tokens. Testing evaluates only the selected draft. Loading a real eye replaces the draft for its type. Changing animals or reloading starts fresh, except when the host restores a hot snapshot.
+
+All types have aperture, cones (photoreceptors for compound), color vision and eye position. Pit & pinhole adds rods. Mirror adds rods and rod length. Camera has all controls. Unavailable settings stay at zero.
+
+Everything at maximum adds up to well over 50, which forces trade-offs. The game won't let the player go over budget: sliders stop at the remaining amount, and parameter buttons the player can't afford are greyed out.
 
 By request, the parameter descriptions explain **only the biology**. All instructions about tokens are in the home page's "How to play" section. Please keep it that way.
 
@@ -143,36 +147,15 @@ Insects have no rods or cones. In the game, the dragonfly's photoreceptors count
 
 ---
 
-## Code map (inside `index.html`)
+## Code map
 
-The page is laid out top to bottom:
-
-- **Home section:** header, How to play, and the `#cards` container.
-- **Play section:** the picture, the controls panel and `#result`.
-- **One `<script>` at the end.** Its parts, in order:
-
-| Part | What it holds |
-|---|---|
-| Drawing helpers | `rng` (seeded random numbers, so scenes look the same every time), `circ`, `ell`, `glow`, `vgrad`, `shrimp` |
-| `SCENES` | One drawing function per habitat, called with a layer name: `base` (the normal picture), `red` (dragonfish searchlight) or `uv` (ultraviolet patterns). The picture is 800×480. |
-| `TYPES`, `COLS`, `CTRL` | Eye types, color options, and the list of controls with their labels and descriptions. The control panel is generated from `CTRL`. |
-| `cost()`, `fresh()`, `stats()` | Token cost, the starting design (everything at zero, pinhole eye), and the simulation |
-| `ANIMALS`, `KEYS`, `score()` | Animal data (name, habitat, light level, intro, weights, needs, target rule, real eye, facts) and scoring |
-| Rendering | `render()` builds each frame: it stacks the layers, applies color/brightness/noise pixel by pixel, then blur or mosaic, then the eye-position mask. Layers are cached per animal. |
-| UI | Building the controls, handling input, `sync()` (updates the controls, meter and readouts), results, and screen switching by URL hash |
-
-**To add an animal:**
-1. Add a drawing function to `SCENES`.
-2. Add an entry to `ANIMALS`.
-3. Add its key to `KEYS`.
-
-**To change a description:** edit the `info` text in `CTRL`.
-
-**To change a cost:** edit `TYPES`, `COLS` or `CTRL` and the `cost()` function. Then check that each real eye still fits in 50 tokens.
-
-**Saving progress:** the page remembers the current animal and design across updates while it is hosted on claude.ai (`window.claude.hot`). When the file is opened directly from disk this does nothing, and that's fine.
-
----
+- `index.html` and `style.css` hold the page structure and responsive styles.
+- `main.js` registers animals, handles URL hashes, drafts and optional Claude hot snapshots, and schedules rendering.
+- `animals/*.js` each define one habitat drawing, its objective, scoring weights, real eye and facts. Import a new animal in `main.js` and add its URL key to `ANIMALS`.
+- `eyes/*.js` define base cost, optical properties, available parameter keys, optional control overrides and drawing effects. Register new types in `engine/simulation.js` and update the eye type description.
+- `engine/simulation.js` holds defaults, costs and vision math. Keep real presets within budget when changing costs.
+- `engine/rendering.js` caches scene layers and applies visual effects. `engine/scoring.js` evaluates the design.
+- `ui/controls.js` defines shared biology descriptions and builds the panel and readouts. `ui/results.js` handles grades, tips and comparisons.
 
 ## History of requests so far
 
