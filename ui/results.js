@@ -1,8 +1,8 @@
-import { inline, blocks } from './markdown.js';
+import { inline, blocks, escape, plain } from './markdown.js';
 import { parameters, LABELS, grades, tips, results } from './copy.js';
 import { cost } from '../engine/simulation.js';
 const $ = id => document.getElementById(id);
-import { score } from '../engine/scoring.js';
+import { score, gradeFor } from '../engine/scoring.js';
 import { controlsFor } from './controls.js';
 function tip(factor, stats, build) {
   const { type } = build;
@@ -45,17 +45,26 @@ function answerRows(animal) {
   return rows;
 }
 
-export function showResults(A, build, last) {
+export function outcomeMark(outcome) {
+  const path = outcome === 'pass' ? 'M4 12l5 5L20 6' : 'M5 5l14 14M19 5L5 19';
+  return `<span class="outcome-mark" role="img" aria-label="${escape(plain(results[outcome]))}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>
+  </span>`;
+}
+
+export function showResults(A, build, last, restored = false) {
   const r = score(A, build),
     R = A.real,
     rs = score(A, R).total;
-  const grade = r.total >= 85 ? grades[0] : r.total >= 65 ? grades[1] : r.total >= 40 ? grades[2] : grades[3];
+  const { index, outcome } = gradeFor(r.total);
   const worst = r.rows.filter(x => x[1] < .95).sort((a, b) => (1 - b[1]) * A.w[b[0]] - (1 - a[1]) * A.w[a[0]])[0];
   const list = answerRows(A);
   $('result').innerHTML = `
-  <div class="box">
+  <div class="box" data-outcome="${outcome}">
+    ${outcomeMark(outcome)}
+    <div class="outcome-label">${restored ? inline(results.lastSubmission) + ' · ' : ''}${inline(results[outcome])}</div>
     <div class="score"><b>${r.total}</b><span>${inline(results.outOf)}</span></div>
-    <h3>${inline(grade)}</h3>
+    <h3>${inline(grades[index])}</h3>
     <p><b>${inline(A.spot(r.s) ? A.yes : A.no)}</b></p>
     <div class="rows">${r.rows.map(([k, v]) => `<div class="row"><span>${inline(LABELS[k])}</span><div class="t"><i style="width:${Math.round(v * 100)}%"></i></div><span>${Math.round(v * 100)}%</span></div>`).join('')}</div>
     <div class="tip">${blocks(worst ? tip(worst[0], r.s, build) : tips.perfect)}</div>
@@ -67,7 +76,7 @@ export function showResults(A, build, last) {
     ${A.facts.map(blocks).join('')}
   </div>`;
   $('result').hidden = false;
-  $('result').scrollIntoView({
+  if (!restored) $('result').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   });

@@ -6,13 +6,28 @@ import dragon from './animals/dragonfish.js';
 import falcon from './animals/falcon.js';
 import { fresh, TYPES, COLS, cost, BUDGET, DENSITY_MAX, RECEPTOR_MAX } from './engine/simulation.js';
 import { render, layers } from './engine/rendering.js';
-import { bindControls, sync } from './ui/controls.js';
-import { showResults } from './ui/results.js';
+import { bindControls, sync, controlsFor } from './ui/controls.js';
+import { score, gradeFor } from './engine/scoring.js';
+import { showResults, outcomeMark } from './ui/results.js';
 import { createProgress } from './engine/progress.js';
 
 const ANIMALS = { cat, falcon, dragonfly, dragon };
 const KEYS = Object.keys(ANIMALS);
-const progress = createProgress(KEYS);
+// Rebuild only currently supported controls from browser storage.
+function restoreDesign(draft) {
+  if (!draft || !Object.hasOwn(TYPES, draft.type)) return null;
+  const design = fresh(draft.type);
+  for (const control of controlsFor(draft.type)) {
+    if (control.locked) continue;
+    const value = draft[control.k];
+    if (control.kind === 'range') {
+      if (!Number.isInteger(value) || value < 0 || value > control.max) return null;
+    } else if (!control.opts.some(option => option.v === value)) return null;
+    design[control.k] = value;
+  }
+  return cost(design) <= BUDGET ? design : null;
+}
+const progress = createProgress(KEYS, restoreDesign);
 const $ = id => document.getElementById(id);
 let cur = 'cat',
   build = fresh(),
@@ -30,6 +45,7 @@ function queue() {
 function update(next) {
   build = next;
   drafts[build.type] = build;
+  progress.edit(cur, build, drafts);
   $('result').hidden = true;
   sync(build, ANIMALS[cur]);
   queue();
@@ -48,22 +64,31 @@ function resetRound() {
 }
 
 $('test').onclick = () => {
-  showResults(ANIMALS[cur], build, cur === KEYS.at(-1));
-  progress.grade(cur);
+  drafts[build.type] = build;
+  progress.grade(cur, build, drafts);
+  showResults(ANIMALS[cur], build, progress.surveyReady);
+  save();
 };
 $('tryreal').onclick = () => {
   mode = 'eye';
   syncMode();
-  update({ ...ANIMALS[cur].real });
+  // Preview the answer without replacing the player's draft.
+  build = { ...ANIMALS[cur].real };
+  sync(build, ANIMALS[cur]);
+  queue();
   $('view').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 $('retry').onclick = () => {
   progress.retry(cur);
   resetRound();
-  show();
+  syncMode();
+  sync(build, ANIMALS[cur]);
+  queue();
+  scrollTo(0, 0);
+  save();
 };
 $('next').onclick = () => {
-  location.hash = KEYS[KEYS.indexOf(cur) + 1] ?? 'survey';
+  location.hash = progress.next;
 };
 $('start').onclick = () => {
   if (progress.action === 'replay') progress.restart();
@@ -89,14 +114,26 @@ $('view').setAttribute('aria-label', plain(ui.canvas));
 $('balance').innerHTML = inline(ui.balance(BUDGET));
 $('test').innerHTML = inline(ui.test);
 
-$('cards').innerHTML = KEYS.map(k => `<button class="card" data-a="${k}"><canvas width="400" height="240" data-s="${k}"></canvas><div><h2>${inline(ANIMALS[k].name)}</h2><p>${inline(ANIMALS[k].sub)}</p></div></button>`).join('');
-document.querySelectorAll('.card canvas').forEach(cv => {
-  const c = cv.getContext('2d'),
-    l = layers(ANIMALS[cv.dataset.s]);
-  c.drawImage(l.base, 0, 0, 400, 240);
-  c.globalAlpha = .8;
-  c.drawImage(l.red, 0, 0, 400, 240);
-});
+function renderCards() {
+  $('cards').innerHTML = KEYS.map(key => {
+    const animal = ANIMALS[key];
+    const submitted = progress.submission(key);
+    const outcome = submitted && gradeFor(score(animal, submitted).total).outcome;
+    return `<button class="card" data-a="${key}"${outcome ? ` data-outcome="${outcome}"` : ''}>
+      <canvas width="400" height="240" data-s="${key}"></canvas>
+      ${outcome ? outcomeMark(outcome) : ''}
+      <div><h2>${inline(animal.name)}</h2><p>${inline(animal.sub)}</p></div>
+    </button>`;
+  }).join('');
+  document.querySelectorAll('.card canvas').forEach(cv => {
+    const c = cv.getContext('2d'),
+      l = layers(ANIMALS[cv.dataset.s]);
+    c.drawImage(l.base, 0, 0, 400, 240);
+    c.globalAlpha = .8;
+    c.drawImage(l.red, 0, 0, 400, 240);
+  });
+}
+
 $('cards').addEventListener('click', e => {
   const b = e.target.closest('.card');
   if (b) location.hash = b.dataset.a;
@@ -132,27 +169,33 @@ survey.answers.forEach((answer, index) => {
 function show() {
   const h = location.hash.slice(1);
   const playing = KEYS.includes(h);
-  const surveying = h === 'survey';
+  const surveying = h === 'survey' && progress.surveyReady;
   $('home').hidden = playing || surveying;
   $('play').hidden = !playing;
   $('survey').hidden = !surveying;
   if (playing || surveying) $('surveyFeedback').hidden = true;
 
   if (playing) {
-    if (cur !== h) resetRound();
+    resetRound();
     cur = h;
-    progress.enter(cur);
+    const level = progress.enter(cur);
+    drafts = level?.drafts ?? {};
+    build = Object.hasOwn(drafts, level?.active) ? drafts[level.active] : fresh();
     const A = ANIMALS[cur];
     $('pname').innerHTML = inline(A.name);
     $('eyebtn').innerHTML = inline(ui.eye(A.short));
     $('pintro').innerHTML = blocks(A.intro);
     syncMode();
     sync(build, A);
+    if (level?.submission) showResults(A, level.submission, progress.surveyReady, true);
     queue();
   } else {
     resetRound();
     if (surveying) $('question').focus({preventScroll: true});
-    else $('start').innerHTML = inline(home[progress.action]);
+    else {
+      renderCards();
+      $('start').innerHTML = inline(home[progress.action]);
+    }
   }
   scrollTo(0, 0);
   save();
@@ -163,6 +206,7 @@ $('back').onclick = $('surveyBack').onclick = () => {
 addEventListener('hashchange', show);
 function save() {
   try {
+    if (!KEYS.includes(location.hash.slice(1))) return;
     window.claude?.hot?.snapshot(() => ({
       cur,
       build,
@@ -187,9 +231,9 @@ function start(d) {
       }
       if (cost(restored) <= BUDGET) drafts[type] = { bio: 0, ...restored };
     }
-    build = Object.hasOwn(TYPES, d.build.type)
-      ? drafts[d.build.type] ?? fresh(d.build.type)
-      : drafts.pinhole ?? fresh();
+    if (!progress.hasDesign(cur) && Object.hasOwn(drafts, d.build.type)) {
+      progress.edit(cur, drafts[d.build.type], drafts);
+    }
   }
   show();
 }

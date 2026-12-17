@@ -1,4 +1,9 @@
 import { stats } from './simulation.js';
+export function gradeFor(total) {
+  const index = total >= 85 ? 0 : total >= 65 ? 1 : total >= 40 ? 2 : 3;
+  return { index, outcome: index < 2 ? 'pass' : 'fail' };
+}
+
 export function score(A, b) {
   const s = stats(b, A.L),
     n = A.need;

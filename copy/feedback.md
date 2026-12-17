@@ -163,3 +163,15 @@ Retry
 ## results.exit
 
 Yay! Exit survey
+
+## results.pass
+
+Pass
+
+## results.fail
+
+Fail
+
+## results.lastSubmission
+
+Last submission

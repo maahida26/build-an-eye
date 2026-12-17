@@ -8,7 +8,7 @@ The game uses native JavaScript modules and Canvas. No install or build step is 
 
 ## What the player sees
 
-1. **Home screen** — Start begins with the domestic cat, followed by the peregrine falcon, dragonfly and stoplight loosejaw dragonfish. Cards remain available for direct access. Keep playing resumes the current level with a fresh design, or the next unfinished level after a grade.
+1. **Home screen** — Start begins with the domestic cat, followed by the peregrine falcon, dragonfly and stoplight loosejaw dragonfish. Cards remain available for direct access. Keep playing resumes the current draft, or the next unattempted level after a grade. A green check or red X shows the last result on each graded card.
 2. **Animal screen** — The URL hash changes to `#cat`, `#falcon`, `#dragonfly` or `#dragon`, so each animal can be linked to directly.
    - A large picture of the habitat with two view buttons: **"Through the [animal]'s eye"** (the player's design) and **"Through the human eye"** (for comparison).
    - Four readout tiles under the picture: Light, Sharpness, Color, View.
@@ -18,10 +18,10 @@ The game uses native JavaScript modules and Canvas. No install or build step is 
    - The score out of 100, a grade, whether the animal found its target, and a bar for each scoring factor.
    - A tip about the weakest factor.
    - A card about the real animal's eye: its settings, its token cost and score, and facts about it.
-   - Any grade completes the level. See through the real eye loads the reference settings. Retry resets the current level, including all its drafts. Next animal advances one level.
-4. **Exit survey** — The last level links to `#survey`. After all four grades the home button reads Take exit survey. Choosing an answer returns home with feedback. Play again clears progress and starts the cat level.
+   - Any grade counts as an attempt. Retry resets the current animal’s drafts and keeps the last grade until the next submission. Next animal goes to the next unattempted level, wrapping around for out-of-order play.
+4. **Exit survey** — After all four animals have been tested, regardless of pass or fail, the results button links to `#survey` and the home button reads Take exit survey. Choosing an answer returns home with feedback. Play again clears progress and starts the cat level.
 
-`engine/progress.js` stores the current and completed level IDs and a survey completion flag in browser local storage under `build-an-eye.progress.v1`. The answer and correctness are never stored. If storage is unavailable, progress lasts until the page reloads.
+`engine/progress.js` stores the current and attempted level IDs, each animal’s active eye type, drafts, most recent submitted design and a survey completion flag in browser local storage under `build-an-eye.progress.v1`. The survey answer and its correctness are never stored. Older saves keep their attempt history, but need a new submission to display a grade if the old version saved no design. If storage is unavailable, progress lasts until the page reloads.
 
 Changing any control hides the results, because the design has changed and needs testing again.
 
@@ -56,7 +56,7 @@ The dragonfly replaced a box jellyfish that was in the first version.
 | Bioluminescence | Buttons on all eye types | No 0, Yes 10 |
 | Multizonality | Compound only | No 0, Yes 12 |
 
-Each eye type has its own draft and 45-token budget for the current animal. Switching types restores the corresponding settings, even when the previous design has spent all 45 tokens. Testing evaluates only the selected draft. Loading a real eye replaces the draft for its type. Every selection from home starts a fresh Pit & pinhole eye with 43 tokens left. Returning home ends the round and clears its drafts. A host hot snapshot can resume an active round.
+Each animal starts with a Pit & pinhole eye and 43 of 45 tokens remaining. Changes are saved per animal and eye type, including untested designs. Returning to an animal restores its active draft and shows the most recent submission separately. Previewing the real eye leaves the draft intact until the player edits or tests the preview. Play again clears all drafts and attempts.
 
 Pit & pinhole has only aperture, photoreceptor density, eye position and bioluminescence. It sees in grayscale and uses a fixed even split of density between rods and cones in the simulation. Compound eyes use density as the receptor count, with fixed aperture variability (0) and a fixed wide view (position 10). In bright habitats, the game approximates the benefit of multizonality by doubling light gathering and effective receptor count for the compound eye. This is a gameplay adjustment to the baseline formulas below.
 
@@ -132,12 +132,12 @@ The score is the weighted average of these factors on a 100-point scale. The 45-
 
 Grades:
 
-| Score | Grade |
-|---|---|
-| 85 or more | "Evolution approves" |
-| 65 to 84 | "A survivor" |
-| 40 to 64 | "Struggling" |
-| Below 40 | "Wouldn't last a day" |
+| Score | Grade | Result |
+|---|---|---|
+| 85 or more | "Evolution approves" | Pass |
+| 65 to 84 | "A survivor" | Pass |
+| 40 to 64 | "Struggling" | Fail |
+| Below 40 | "Wouldn't last a day" | Fail |
 
 The yes/no message about finding the target comes from each animal's `spot()` rule.
 

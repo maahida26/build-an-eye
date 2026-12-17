@@ -121,3 +121,16 @@ details p{margin:6px 0 0}
   #start {font-size:17px;padding:9px 15px}
   #actions button {flex:1 1 100%}
 }
+
+/* Status is conveyed by shape and text as well as color. */
+[data-outcome="pass"] {--outcome:light-dark(#148147,#49d58c)}
+[data-outcome="fail"] {--outcome:light-dark(#c43037,#ff777d)}
+.card[data-outcome], .box[data-outcome] {position:relative;border:3px solid var(--outcome)}
+.outcome-mark {
+  position:absolute;top:12px;right:12px;display:grid;place-items:center;
+  width:36px;height:36px;border-radius:50%;background:var(--bg);
+  color:var(--outcome);box-shadow:0 1px 6px #0003;
+}
+.outcome-mark svg {width:25px;height:25px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.5;fill:none}
+.box[data-outcome] .score {padding-right:38px}
+.outcome-label {color:var(--outcome);font-weight:800}
