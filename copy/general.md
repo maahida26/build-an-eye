@@ -6,7 +6,7 @@ Build an eye
 
 ## home.intro
 
-Choose an animal and you'll land in its habitat. Design its eye with 50 tokens. Then see its world through the eye you built and find out whether it would survive.
+Choose an animal and you'll land in its habitat. Design its eye with 45 tokens. Then see its world through the eye you built and find out whether it would survive.
 
 ## home.how
 
@@ -22,7 +22,7 @@ You’ll see the place where it lives and what it needs to find there.
 
 ## home.steps.1.title
 
-Spend your 50 tokens.
+Spend your 45 tokens.
 
 ## home.steps.1.body
 
@@ -46,7 +46,7 @@ You’ll get a score and a tip. Tokens you don’t spend count as energy saved, 
 
 ## home.search
 
-An educational eye-design game. Pick a cat, dragonfly, stoplight loosejaw dragonfish or peregrine falcon, spend 50 tokens on aperture, aperture variability, rods and cones, rod length, color vision, eye position, tapetum lucidum and eye type, then see the animal's habitat through the eye you built. It scores how well the eye suits the animal and shows the real animal's eye. Like a biology simulation or vision sandbox.
+An educational eye-design game. Pick a cat, dragonfly, stoplight loosejaw dragonfish or peregrine falcon, spend 45 tokens on aperture, aperture variability, rods and cones, rod length, color vision, eye position, tapetum lucidum and eye type, then see the animal's habitat through the eye you built. It scores how well the eye suits the animal and shows the real animal's eye. Like a biology simulation or vision sandbox.
 
 ## readout.headings.0
 

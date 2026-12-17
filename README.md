@@ -1,6 +1,6 @@
 # Build an eye
 
-An educational web game about how eyes are adapted to the places animals live. The player picks an animal, lands in its habitat, spends 50 tokens designing an eye, and sees the habitat redrawn through that eye. Then they test the design, get a score with a tip, and compare it with the real animal's eye.
+An educational web game about how eyes are adapted to the places animals live. The player picks an animal, lands in its habitat, spends 45 tokens designing an eye, and sees the habitat redrawn through that eye. Then they test the design, get a score with a tip, and compare it with the real animal's eye.
 
 The game uses native JavaScript modules and Canvas. No install or build step is needed. From the project folder run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the game](http://127.0.0.1:8000/). Opening the HTML directly can block module loading. Only the optional Google Fonts need internet access.
 
@@ -12,7 +12,7 @@ The game uses native JavaScript modules and Canvas. No install or build step is 
 2. **Animal screen:** reached by clicking a card. The URL hash changes to `#cat`, `#dragonfly`, `#dragon` or `#falcon`, so each animal can be linked to directly.
    - A large picture of the habitat with two view buttons: **"Through the [animal]'s eye"** (the player's design) and **"Through the human eye"** (for comparison).
    - Four readout tiles under the picture: Light, Sharpness, Color, View.
-   - The control panel with the token meter (tokens left out of 50) and all the eye parameters. Each parameter has a "What is this?" dropdown with the biology description.
+   - The control panel with the token meter (tokens left out of 45) and all the eye parameters. Each parameter has a "What is this?" dropdown with the biology description.
    - A **Test my eye** button.
 3. **Results:** shown after Test my eye.
    - The score out of 100, a grade, whether the animal found its target, and a bar for each scoring factor.
@@ -37,31 +37,29 @@ The dragonfly replaced a box jellyfish that was in the first version.
 
 ---
 
-## Eye parameters and token costs (50-token budget)
+## Eye parameters and token costs (45-token budget)
 
 | Parameter | Control | Cost |
 |---|---|---|
-| Type of eye | Buttons | Pit & pinhole 2, Compound 10, Camera 10 |
+| Type of eye | Buttons | Pit & pinhole 2, Compound 13, Camera 10 |
 | Aperture | Slider 0–10 | 1 per step |
 | Aperture variability | Slider 0–6 | 1 per step |
-| Photoreceptor density (camera and compound) | Slider 0–20 | 1 per step |
+| Photoreceptor density (all eyes) | Slider 0–8 | 1 per step |
 | Rod-to-cone ratio (camera) | All Cones, Low, Medium, High, All Rods | Free |
-| Rods | Slider 0–10 | 1 per step |
-| Cones | Slider 0–10 | 1 per step (the rod to cone ratio is shown under it) |
 | Rod length | Slider 0–8 | 1 per step |
-| Color vision | Buttons | Mono 0, Di 4, Tri 8, Tetra 12, 5 or more 16 |
+| Color vision | Buttons | None 0, Mono 0, Di 4, Tri 8, Tetra 12, 5 or more 16 |
 | Eye position | Slider 0 (facing forward) to 10 (on the sides) | Free (a trade-off) |
-| Tapetum lucidum | Buttons | None 0, Yes 6 |
-| Bioluminescence | Buttons on all eye types | No 0, Yes 6 |
-| Multizonality | Compound only | No 0, Yes 10 |
+| Tapetum lucidum | Buttons | None 0, Yes 5 |
+| Bioluminescence | Buttons on all eye types | No 0, Yes 10 |
+| Multizonality | Compound only | No 0, Yes 12 |
 
-Each eye type has its own draft and 50-token budget for the current animal. Switching types restores the corresponding settings, even when the previous design has spent all 50 tokens. Testing evaluates only the selected draft. Loading a real eye replaces the draft for its type. Changing animals or reloading starts fresh, except when the host restores a hot snapshot.
+Each eye type has its own draft and 45-token budget for the current animal. Switching types restores the corresponding settings, even when the previous design has spent all 45 tokens. Testing evaluates only the selected draft. Loading a real eye replaces the draft for its type. Every selection from home starts a fresh Pit & pinhole eye with 43 tokens left. Returning home ends the round and clears its drafts. A host hot snapshot can resume an active round.
 
-All types have aperture and color vision. Pit & pinhole uses rods and cones. Compound eyes use density as the receptor count, with fixed aperture variability (0) and a fixed wide view (position 10). Multizonality affects the budget and energy score only.
+Pit & pinhole has only aperture, photoreceptor density, eye position and bioluminescence. It sees in grayscale and uses a fixed even split of density between rods and cones in the simulation. Compound eyes use density as the receptor count, with fixed aperture variability (0) and a fixed wide view (position 10). In bright habitats, the game approximates the benefit of multizonality by doubling light gathering and effective receptor count for the compound eye. This is a gameplay adjustment to the baseline formulas below.
 
-Camera uses density for the combined number of rods and cones. The five ratio settings allocate 0%, 1/6, 1/2, 4/5 or 100% of density to rods and the rest to cones. Fractional amounts are kept for simulation. At Medium, density 20 reproduces 10 rods and 10 cones. The preset table below shows equivalent counts. Cat uses 10 High, dragonfish 10 All Rods and falcon 12 Low. Rod length remains independent. Unavailable settings stay at zero.
+All eyes convert density to receptor count by multiplying by 2.5. At Medium, density 8 reproduces 10 rods and 10 cones. Camera rod shares are 0%, 1/6, 1/2, 4/5 and 100%. Rod length remains independent.
 
-Everything at maximum adds up to well over 50, which forces trade-offs. The game won't let the player go over budget: sliders stop at the remaining amount, and parameter buttons the player can't afford are greyed out.
+Everything at maximum adds up to well over 45, which forces trade-offs. The game won't let the player go over budget: sliders stop at the remaining amount, and parameter buttons the player can't afford are greyed out.
 
 By request, the parameter descriptions explain **only the biology**. All instructions about tokens are in the home page's "How to play" section. Please keep it that way.
 
@@ -106,7 +104,7 @@ What sharpness looks like:
 - Tetrachromacy and "5 or more" increase saturation and reveal a hidden **ultraviolet layer** in violet (UV patterns on the falcon's pigeon and on the dragonfly's lily flowers).
 - Rod-heavy eyes and dark scenes reduce saturation.
 
-**Red light (dragonfish):** if the player enabled bioluminescence and chose two or more pigment classes, the red searchlight layer is drawn even with zero cones (in gray). This matches the real loosejaw, which sees red using rod pigments rather than cones.
+**Red light (dragonfish):** The red searchlight requires bioluminescence plus either two or more pigment classes or an all-rod eye with a tapetum. With no color vision the beam reveals the shrimp in grayscale.
 
 **Eye position**
 - Facing forward narrows the view, with black edges at the sides, but gives more depth vision.
@@ -141,12 +139,14 @@ The yes/no message about finding the target comes from each animal's `spot()` ru
 
 The real animals' settings, which are also the "See through the real eye" presets:
 
-| Animal | Type | Ap | Ap. var. | Rods | Cones | Rod length | Color | Position | Tapetum | Bioluminescence | Cost |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| Cat | Camera | 8 | 6 | 8 | 2 | 4 | Di | 2 | Yes | No | 48 |
-| Dragonfly | Compound | 7 | 0 | 0 | 10 | 0 | 5 or more | 10 | No | No | 43 |
-| Dragonfish | Camera | 10 | 0 | 10 | 0 | 4 | Di (rod pigments) | 6 | Yes | Yes | 50 |
-| Falcon | Camera | 4 | 3 | 2 | 10 | 1 | Tetra | 5 | No | No | 42 |
+| Animal | Type | Ap | Ap. var. | Density | Rod-to-cone ratio | Rod length | Color | Position | Tapetum | Bioluminescence | Multizonality | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cat | Camera | 10 | 6 | 6 | High | 4 | Di | 2 | Yes | No | — | 45 |
+| Dragonfly | Compound | 2 | 0 | 2 | — | — | 5+ | 10 | No | No | Yes | 45 |
+| Dragonfish | Camera | 7 | 0 | 5 | All Rods | 8 | None | 6 | Red-reflecting | Far-red and blue | — | 45 |
+| Falcon | Camera | 8 | 5 | 8 | Medium | 2 | Tetra | 5 | No | No | — | 45 |
+
+The comparison cards use the numeric settings in each animal's `real` object and descriptive labels under `answer` in [animals.md](copy/animals.md). Scores are calculated using the same rules as player designs.
 
 Insects have no rods or cones. In the game, the dragonfly's photoreceptors count as cones, and its facts explain this to the player.
 

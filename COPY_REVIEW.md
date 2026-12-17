@@ -84,10 +84,10 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 
 - [ ] **Review** [Tab title](copy/general.md#L3) — Build an eye
 - [ ] **Review** [Heading](copy/general.md#L3) — Build an eye
-- [ ] **Review** [Introduction](copy/general.md#L7) — Choose an animal and you'll land in its habitat. Design its eye with 50 tokens. Then see its world through the eye you built and find out whether it would survive.
+- [ ] **Review** [Introduction](copy/general.md#L7) — Choose an animal and you'll land in its habitat. Design its eye with 45 tokens. Then see its world through the eye you built and find out whether it would survive.
 - [ ] **Review** [Instructions](copy/general.md#L11) — How to play
 - [ ] **Review** [Step 1](copy/general.md#L15) — Pick an animal. You’ll see the place where it lives and what it needs to find there.
-- [ ] **Mixed** [Step 2](copy/general.md#L23) — Spend your 50 tokens. Each part of the eye has a price. Sliders cost 1 token per step, buttons show their price, and both eye position and rod-to-cone ratio are free. Each eye type remembers its own design and balance while you try the others.
+- [ ] **Mixed** [Step 2](copy/general.md#L23) — Spend your 45 tokens. Each part of the eye has a price. Sliders cost 1 token per step, buttons show their price, and both eye position and rod-to-cone ratio are free. Each eye type remembers its own design and balance while you try the others.
 - [ ] **Review** [Step 3](copy/general.md#L31) — Watch the scene change. The picture always shows the world through the eye you’re building. Switch to “Through the human eye” to compare it with how you would see the same place.
 - [ ] **Review** [Step 4](copy/general.md#L39) — Press Test my eye. You’ll get a score and a tip. Tokens you don’t spend count as energy saved, because eyes are costly to grow, so a cheaper eye can sometimes win. Then see the real animal’s eye.
 
@@ -99,10 +99,10 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Mixed** [Bright · camera](copy/feedback.md#L91) — Your eye lets in far too much light for this place, so everything washes out. Try a smaller aperture, more aperture variability, a lower rod-to-cone ratio or no tapetum.
 - [ ] **AI** [Detail · camera](copy/feedback.md#L95) — Try higher photoreceptor density. In bright light, a lower rod-to-cone ratio can also sharpen detail.
 - [ ] **AI** [Detail · compound](copy/feedback.md#L99) — Try increasing photoreceptors or switching to a sharper eye type.
-- [ ] **Review** [Detail · pinhole](copy/feedback.md#L103) — Things look too blurry. More cones or a sharper type of eye would help (camera eyes are sharpest).
+- [ ] **AI** [Detail · pinhole](copy/feedback.md#L103) — Try increasing photoreceptor density or switching to a sharper eye type.
 - [ ] **Review** [Color](copy/feedback.md#L107) — This animal needs more color channels to pick out what matters here.
-- [ ] **Review** [Red light](copy/feedback.md#L111) — You can’t see your own red searchlight. A second visual pigment would let you see red light.
-- [ ] **AI** [Searchlight off](copy/feedback.md#L127) — Turn on bioluminescence to light up the shrimp. You also need a second visual pigment to see the red light.
+- [ ] **AI** [Red light](copy/feedback.md#L111) — Try an all-rod eye with a reflective tapetum or add a second visual pigment to detect the red beam.
+- [ ] **AI** [Searchlight off](copy/feedback.md#L127) — Turn on bioluminescence to light up the shrimp.
 - [ ] **Review** [Eye position](copy/feedback.md#L115) — Your eyes point the wrong way for this lifestyle. Think about whether this animal hunts (depth) or needs to see all around.
 - [ ] **Review** [Energy](copy/feedback.md#L119) — Eyes are expensive to grow and run. This animal would do fine with a cheaper eye. Try spending fewer tokens.
 - [ ] **Review** [No weak factor](copy/feedback.md#L123) — Every part of this eye suits the animal. Nicely done.
@@ -120,7 +120,7 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Review** [Default view button](copy/general.md#L135) — Through the animal’s eye
 - [ ] **Review** [Comparison](copy/general.md#L139) — Through the human eye
 - [ ] **Review** [Canvas accessibility label](copy/general.md#L143) — The habitat as seen through your eye design
-- [ ] **Review** [Balance](copy/general.md#L147) — {remaining} of 50 tokens left
+- [ ] **Review** [Balance](copy/general.md#L147) — {remaining} of 45 tokens left
 - [ ] **Review** [Test](copy/general.md#L151) — Test my eye
 - [ ] **Review** [Animal view button](copy/general.md#L135) — Through the {short name}’s eye
 - [ ] **Review** [Control label](copy/parameters.md#L51) — Type of eye
@@ -146,7 +146,6 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Review** [Disclosure](copy/general.md#L155) — What is this?
 - [ ] **AI** [Ratio cost](copy/general.md#L163) — {option} · Free
 - [ ] **Review** [Costs](copy/general.md#L159) — Free / {count} token / {count} tokens
-- [ ] **Review** [Pinhole ratio](copy/general.md#L171) — Rod to cone ratio {rods} : {cones}
 - [ ] **Review** [Light](copy/general.md#L67) — Nearly black / Dim and grainy / Good / Washed out
 - [ ] **Review** [Sharpness](copy/general.md#L83) — Razor sharp / Clear / Soft and blurry / Very blurry
 - [ ] **Review** [Color](copy/general.md#L99) — Shades of gray / 2 color channels / 3 color channels / 4, including UV / 5 or more, including UV / (extra pigment for red light)
@@ -159,4 +158,4 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 
 ## Search metadata
 
-- [ ] **Review** [claude:search](copy/general.md#L47) — An educational eye-design game. Pick a cat, dragonfly, stoplight loosejaw dragonfish or peregrine falcon, spend 50 tokens on aperture, aperture variability, rods and cones, rod length, color vision, eye position, tapetum lucidum and eye type, then see the animal's habitat through the eye you built. It scores how well the eye suits the animal and shows the real animal's eye. Like a biology simulation or vision sandbox.
+- [ ] **Review** [claude:search](copy/general.md#L47) — An educational eye-design game. Pick a cat, dragonfly, stoplight loosejaw dragonfish or peregrine falcon, spend 45 tokens on aperture, aperture variability, rods and cones, rod length, color vision, eye position, tapetum lucidum and eye type, then see the animal's habitat through the eye you built. It scores how well the eye suits the animal and shows the real animal's eye. Like a biology simulation or vision sandbox.

@@ -4,7 +4,7 @@ import cat from './animals/cat.js';
 import dragonfly from './animals/dragonfly.js';
 import dragon from './animals/dragonfish.js';
 import falcon from './animals/falcon.js';
-import { fresh, TYPES, COLS, cost, BUDGET } from './engine/simulation.js';
+import { fresh, TYPES, COLS, cost, BUDGET, DENSITY_MAX, RECEPTOR_MAX } from './engine/simulation.js';
 import { render, layers } from './engine/rendering.js';
 import { bindControls, sync } from './ui/controls.js';
 import { showResults } from './ui/results.js';
@@ -109,6 +109,9 @@ function show() {
     queue();
     scrollTo(0, 0);
   } else {
+    // Leaving a round also clears drafts if the same animal is picked again.
+    drafts = {};
+    build = fresh();
     $('home').hidden = false;
     $('play').hidden = true;
   }
@@ -123,7 +126,8 @@ function save() {
     window.claude?.hot?.snapshot(() => ({
       cur,
       build,
-      drafts
+      drafts,
+      densityMax: DENSITY_MAX
     }));
   } catch (e) {}
 }
@@ -134,8 +138,13 @@ function start(d) {
     const saved = {...d.drafts, [d.build.type]: d.build};
     for (const [type, eye] of Object.entries(TYPES)) {
       const draft = saved[type];
-      if (draft?.type !== type || !COLS[draft.col - 1]) continue;
-      const restored = eye.restore ? eye.restore(draft) : draft;
+      if (draft?.type !== type || !COLS[draft.col]) continue;
+      const restored = { ...(eye.restore ? eye.restore(draft) : draft) };
+      if (restored.density != null) {
+        // Legacy pit drafts stored separate 0–10 rod and cone counts.
+        const scale = draft.density == null ? RECEPTOR_MAX : (d.densityMax ?? RECEPTOR_MAX);
+        restored.density = Math.round(restored.density * DENSITY_MAX / scale);
+      }
       if (cost(restored) <= BUDGET) drafts[type] = { bio: 0, ...restored };
     }
     build = Object.hasOwn(TYPES, d.build.type)

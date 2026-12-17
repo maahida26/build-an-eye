@@ -91,3 +91,4 @@ details p{margin:6px 0 0}
 #home header #intro {max-width:60ch;font-size:17px}
 .how li p:first-of-type, #pintro p:first-child, .tip p:first-child {margin-top:0}
 .how li p:last-child, #pintro p:last-child, .tip p:last-child {margin-bottom:0}
+.seg:has(button[data-k="col"]) {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}

@@ -19,10 +19,10 @@ export default {
   spot: s => s.A >= .25 && s.bright >= .7 && s.fov >= 264,
   real: {
     type: 'compound',
-    ap: 7,
+    ap: 2,
     vr: 0,
-    density: 10,
-    multi: 0,
+    density: 2,
+    multi: 1,
     len: 0,
     col: 5,
     bio: 0,

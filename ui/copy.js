@@ -34,7 +34,7 @@ const [params, animals, feedback, general] = await Promise.all(
 );
 
 export const { cat, dragonfish, dragonfly, falcon } = animals;
-export const { parameters, eyes, colors, ratios, yesNo, tapetumOptions } = params;
+export const { parameters, eyes, colors, noColor, ratios, yesNo, tapetumOptions } = params;
 const descriptions = params.descriptions;
 descriptions.rodToConeRatio = fill(descriptions.rodToConeRatio, descriptions);
 for (const [key, control] of Object.entries(parameters)) {

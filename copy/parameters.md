@@ -251,3 +251,7 @@ Yes
 ## descriptions.multizonality
 
 The organism’s eyes are split into **specialized upper (dorsal) and lower (ventral) zones**, similar to a **bifocal** lens. The dorsal zone faces the sky, with **larger facets** that improve prey detection. The ventral zone faces the ground, with **smaller facets** that detect longer wavelengths, which is helpful in observing land patterns.
+
+## noColor
+
+None

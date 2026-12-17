@@ -102,7 +102,7 @@ Try increasing photoreceptors or switching to a sharper eye type.
 
 ## tips.pinholeSharp
 
-Things look too blurry. More cones or a sharper type of eye would help (camera eyes are sharpest).
+Try increasing photoreceptor density or switching to a sharper eye type.
 
 ## tips.color
 
@@ -110,7 +110,7 @@ This animal needs more color channels to pick out what matters here.
 
 ## tips.red
 
-You can’t see your own red searchlight. A second visual pigment would let you see red light.
+Try an all-rod eye with a reflective tapetum or add a second visual pigment to detect the red beam.
 
 ## tips.view
 
@@ -126,4 +126,40 @@ Every part of this eye suits the animal. Nicely done.
 
 ## tips.bio
 
-Turn on bioluminescence to light up the shrimp. You also need a second visual pigment to see the red light.
+Turn on bioluminescence to light up the shrimp.
+
+## results.present
+
+Present
+
+## results.absent
+
+Absent
+
+## results.na
+
+N/A
+
+## results.colorNames.0
+
+None
+
+## results.colorNames.1
+
+Monochromat
+
+## results.colorNames.2
+
+Dichromat
+
+## results.colorNames.3
+
+Trichromat
+
+## results.colorNames.4
+
+Tetrachromat
+
+## results.colorNames.5
+
+5+

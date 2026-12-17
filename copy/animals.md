@@ -159,3 +159,75 @@ With four cone types, including one sensitive to violet and ultraviolet, birds s
 ## falcon.facts.3
 
 Birds can widen and narrow their pupils quickly, even by choice. Its eyes face partly forward, giving enough overlap to judge depth while still seeing wide. As a daytime hunter, it has no tapetum.
+
+## cat.answer.ap
+
+Large
+
+## cat.answer.vr
+
+High
+
+## cat.answer.len
+
+Medium
+
+## cat.answer.density
+
+High
+
+## dragonfly.answer.ap
+
+Small
+
+## dragonfly.answer.vr
+
+Fixed
+
+## dragonfly.answer.density
+
+Low
+
+## dragonfish.answer.ap
+
+Large
+
+## dragonfish.answer.vr
+
+Fixed
+
+## dragonfish.answer.len
+
+Long
+
+## dragonfish.answer.density
+
+Medium
+
+## falcon.answer.ap
+
+Large
+
+## falcon.answer.vr
+
+High
+
+## falcon.answer.len
+
+Short
+
+## falcon.answer.density
+
+Very High
+
+## dragonfish.answer.tap
+
+Present, red-reflecting
+
+## dragonfish.answer.bio
+
+Far-red and blue
+
+## dragonfish.answer.mix
+
+All rods (no cones)

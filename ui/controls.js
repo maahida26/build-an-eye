@@ -1,6 +1,6 @@
 import { inline, blocks, escape, plain } from './markdown.js';
 import { parameters, yesNo, tapetumOptions, ui, readout } from './copy.js';
-import { TYPES, COLS, cost, stats, BIO_COST, MULTI_COST, BUDGET } from '../engine/simulation.js';
+import { TYPES, COLS, cost, stats, BIO_COST, MULTI_COST, TAP_COST, DENSITY_MAX, BUDGET } from '../engine/simulation.js';
 const $ = id => document.getElementById(id);
 const CTRL = [{
   k: 'type',
@@ -24,7 +24,7 @@ const CTRL = [{
 }, {
   k: 'density',
   kind: 'range',
-  max: 20,
+  max: DENSITY_MAX,
   ...parameters.photoreceptorDensity
 }, {
   k: 'mix',
@@ -32,17 +32,6 @@ const CTRL = [{
   labels: TYPES.camera.ratios,
   max: TYPES.camera.ratios.length - 1,
   ...parameters.rodToConeRatio
-}, {
-  k: 'rods',
-  kind: 'range',
-  max: 10,
-  ...parameters.rods
-}, {
-  k: 'cones',
-  kind: 'range',
-  max: 10,
-  ratio: true,
-  ...parameters.cones
 }, {
   k: 'len',
   kind: 'range',
@@ -52,7 +41,7 @@ const CTRL = [{
   k: 'col',
   kind: 'seg',
   opts: COLS.map((o, i) => ({
-    v: i + 1,
+    v: i,
     n: o.n,
     cost: o.cost
   })),
@@ -72,7 +61,7 @@ const CTRL = [{
   }, {
     v: 1,
     n: tapetumOptions[1],
-    cost: 6
+    cost: TAP_COST
   }],
   ...parameters.tapetum
 }, {
@@ -106,7 +95,7 @@ function rangeControl(c) {
   const lock = c.locked ? ` disabled aria-describedby="note-${c.k}"` : '';
   const note = c.note ? `<p class="control-note" id="note-${c.k}">${inline(c.note)}</p>` : '';
   return `<input type="range" id="r-${c.k}" min="0" max="${c.max}" step="1" value="0"${lock} aria-label="${escape(plain(c.label))}">
-    ${labels}${note}${c.ratio ? '<p class="ratio" id="ratio"></p>' : ''}`;
+    ${labels}${note}`;
 }
 const isFree = key => key === 'pos' || key === 'mix';
 
@@ -183,11 +172,10 @@ export function sync(build, animal) {
       });
     }
   }
-  if ($('ratio')) $('ratio').innerHTML = inline(ui.ratio(build.rods, build.cones));
   const s = stats(build, animal.L);
   const light = readout.light[s.E < .35 ? 0 : s.E < .7 ? 1 : s.E <= 3 ? 2 : 3];
   const sharp = readout.sharp[s.A >= .85 ? 0 : s.A >= .5 ? 1 : s.A >= .25 ? 2 : 3];
-  const col = readout.colors[s.cls - 1] + (s.pig >= 2 && s.cls === 1 ? ' ' + readout.red : '');
+  const col = readout.colors[s.cls - 1] + ((s.pig >= 2 || (animal.w.red && s.searchlight)) && s.cls === 1 ? ' ' + readout.red : '');
   const values = [light, sharp, col, readout.view(Math.min(360, s.fov), s.bino)];
   $('readout').innerHTML = readout.headings.map((label, i) =>
     `<div class="ro"><span>${inline(label)}</span><b>${inline(values[i])}</b></div>`).join('');

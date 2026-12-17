@@ -18,12 +18,12 @@ export default {
   spot: s => s.searchlight && s.E >= .4,
   real: {
     type: 'camera',
-    ap: 10,
+    ap: 7,
     vr: 0,
-    density: 10,
+    density: 5,
     mix: 4,
-    len: 4,
-    col: 2,
+    len: 8,
+    col: 0,
     bio: 1,
     tap: 1,
     pos: 6

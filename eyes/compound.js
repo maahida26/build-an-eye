@@ -1,7 +1,7 @@
 import { eyes, parameters } from '../ui/copy.js';
 export default {
   n: eyes.compound,
-  cost: 10,
+  cost: 13,
   gather: .5,
   sharp: .35,
   parameters: ['ap', 'vr', 'density', 'col', 'tap', 'bio', 'multi'],

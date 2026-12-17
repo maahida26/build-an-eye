@@ -19,9 +19,9 @@ export default {
   spot: s => s.bright >= .8 && s.A >= .35,
   real: {
     type: 'camera',
-    ap: 8,
+    ap: 10,
     vr: 6,
-    density: 10,
+    density: 6,
     mix: 3,
     len: 4,
     col: 2,
