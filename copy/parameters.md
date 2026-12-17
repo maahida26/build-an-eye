@@ -152,13 +152,13 @@ Tapetum lucidum
 
 Bioluminescence
 
-## parameters.compoundReceptors.label
+## parameters.apertureVariability.compoundNote
 
-Photoreceptors
+Aperture is always fixed for compound eyes
 
-## parameters.facetAperture.label
+## parameters.multizonality.label
 
-Facet aperture
+Multizonality
 
 ## colors.0.n
 
@@ -239,3 +239,15 @@ None
 ## tapetumOptions.1
 
 Yes
+
+## yesNo.0
+
+No
+
+## yesNo.1
+
+Yes
+
+## descriptions.multizonality
+
+The organism’s eyes are split into **specialized upper (dorsal) and lower (ventral) zones**, similar to a **bifocal** lens. The dorsal zone faces the sky, with **larger facets** that improve prey detection. The ventral zone faces the ground, with **smaller facets** that detect longer wavelengths, which is helpful in observing land patterns.

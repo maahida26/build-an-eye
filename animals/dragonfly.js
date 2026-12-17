@@ -21,10 +21,11 @@ export default {
     type: 'compound',
     ap: 7,
     vr: 0,
-    rods: 0,
-    cones: 10,
+    density: 10,
+    multi: 0,
     len: 0,
     col: 5,
+    bio: 0,
     tap: 0,
     pos: 10
   },

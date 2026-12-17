@@ -6,7 +6,7 @@ export function score(A, b) {
     bright: s.bright,
     sharp: Math.min(1, s.A / n.A),
     color: n.col ? Math.min(1, s.cls / n.col) : 1,
-    red: s.pig >= 2 ? 1 : 0,
+    red: s.searchlight ? 1 : 0,
     view: 1 - Math.abs(b.pos - n.pos) / 10,
     energy: Math.min(1, (BUDGET - cost(b)) / 25)
   };

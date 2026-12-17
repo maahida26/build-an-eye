@@ -44,7 +44,7 @@ The dragonfly replaced a box jellyfish that was in the first version.
 | Type of eye | Buttons | Pit & pinhole 2, Compound 10, Camera 10 |
 | Aperture | Slider 0–10 | 1 per step |
 | Aperture variability | Slider 0–6 | 1 per step |
-| Photoreceptor density (camera) | Slider 0–20 | 1 per step |
+| Photoreceptor density (camera and compound) | Slider 0–20 | 1 per step |
 | Rod-to-cone ratio (camera) | All Cones, Low, Medium, High, All Rods | Free |
 | Rods | Slider 0–10 | 1 per step |
 | Cones | Slider 0–10 | 1 per step (the rod to cone ratio is shown under it) |
@@ -52,10 +52,12 @@ The dragonfly replaced a box jellyfish that was in the first version.
 | Color vision | Buttons | Mono 0, Di 4, Tri 8, Tetra 12, 5 or more 16 |
 | Eye position | Slider 0 (facing forward) to 10 (on the sides) | Free (a trade-off) |
 | Tapetum lucidum | Buttons | None 0, Yes 6 |
+| Bioluminescence | Buttons on all eye types | No 0, Yes 6 |
+| Multizonality | Compound only | No 0, Yes 10 |
 
 Each eye type has its own draft and 50-token budget for the current animal. Switching types restores the corresponding settings, even when the previous design has spent all 50 tokens. Testing evaluates only the selected draft. Loading a real eye replaces the draft for its type. Changing animals or reloading starts fresh, except when the host restores a hot snapshot.
 
-All types have aperture, color vision and eye position. Compound uses photoreceptors. Pit & pinhole uses rods and cones.
+All types have aperture and color vision. Pit & pinhole uses rods and cones. Compound eyes use density as the receptor count, with fixed aperture variability (0) and a fixed wide view (position 10). Multizonality affects the budget and energy score only.
 
 Camera uses density for the combined number of rods and cones. The five ratio settings allocate 0%, 1/6, 1/2, 4/5 or 100% of density to rods and the rest to cones. Fractional amounts are kept for simulation. At Medium, density 20 reproduces 10 rods and 10 cones. The preset table below shows equivalent counts. Cat uses 10 High, dragonfish 10 All Rods and falcon 12 Low. Rod length remains independent. Unavailable settings stay at zero.
 
@@ -104,7 +106,7 @@ What sharpness looks like:
 - Tetrachromacy and "5 or more" increase saturation and reveal a hidden **ultraviolet layer** in violet (UV patterns on the falcon's pigeon and on the dragonfly's lily flowers).
 - Rod-heavy eyes and dark scenes reduce saturation.
 
-**Red light (dragonfish):** if the player chose two or more pigment classes, the red searchlight layer is drawn even with zero cones (in gray). This matches the real loosejaw, which sees red using rod pigments rather than cones.
+**Red light (dragonfish):** if the player enabled bioluminescence and chose two or more pigment classes, the red searchlight layer is drawn even with zero cones (in gray). This matches the real loosejaw, which sees red using rod pigments rather than cones.
 
 **Eye position**
 - Facing forward narrows the view, with black edges at the sides, but gives more depth vision.
@@ -122,7 +124,7 @@ The `score()` function computes factors from 0 to 1 and weights them differently
 - **bright:** 1 if exposure is in the good range, falling off on either side.
 - **sharp:** sharpness divided by the sharpness the animal needs (`need.A`).
 - **color:** color classes divided by what the animal needs (`need.col`).
-- **red:** dragonfish only. 1 if the player can see red light.
+- **red:** dragonfish only. 1 if the searchlight is on and the player can see red light. In other habitats bioluminescence only affects the budget and energy score.
 - **view:** how close eye position is to the animal's ideal (`need.pos`).
 - **energy:** unspent tokens, with 25 or more unspent counting as full marks. Eyes are costly, so a cheap eye can score well.
 
@@ -139,12 +141,12 @@ The yes/no message about finding the target comes from each animal's `spot()` ru
 
 The real animals' settings, which are also the "See through the real eye" presets:
 
-| Animal | Type | Ap | Ap. var. | Rods | Cones | Rod length | Color | Position | Tapetum | Cost |
-|---|---|---|---|---|---|---|---|---|---|---|
-| Cat | Camera | 8 | 6 | 8 | 2 | 4 | Di | 2 | Yes | 48 |
-| Dragonfly | Compound | 7 | 0 | 0 | 10 | 0 | 5 or more | 10 | No | 43 |
-| Dragonfish | Camera | 10 | 0 | 10 | 0 | 8 | Di (rod pigments) | 6 | Yes | 48 |
-| Falcon | Camera | 4 | 3 | 2 | 10 | 1 | Tetra | 5 | No | 42 |
+| Animal | Type | Ap | Ap. var. | Rods | Cones | Rod length | Color | Position | Tapetum | Bioluminescence | Cost |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Cat | Camera | 8 | 6 | 8 | 2 | 4 | Di | 2 | Yes | No | 48 |
+| Dragonfly | Compound | 7 | 0 | 0 | 10 | 0 | 5 or more | 10 | No | No | 43 |
+| Dragonfish | Camera | 10 | 0 | 10 | 0 | 4 | Di (rod pigments) | 6 | Yes | Yes | 50 |
+| Falcon | Camera | 4 | 3 | 2 | 10 | 1 | Tetra | 5 | No | No | 42 |
 
 Insects have no rods or cones. In the game, the dragonfly's photoreceptors count as cones, and its facts explain this to the player.
 

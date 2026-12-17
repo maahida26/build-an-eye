@@ -1,5 +1,5 @@
 import { inline, blocks, plain } from './ui/markdown.js';
-import { home, ui, parameters } from './ui/copy.js';
+import { home, ui } from './ui/copy.js';
 import cat from './animals/cat.js';
 import dragonfly from './animals/dragonfly.js';
 import dragon from './animals/dragonfish.js';
@@ -64,9 +64,6 @@ $('human').innerHTML = inline(ui.human);
 $('view').setAttribute('aria-label', plain(ui.canvas));
 $('balance').innerHTML = inline(ui.balance(BUDGET));
 $('test').innerHTML = inline(ui.test);
-$('bioLabel').innerHTML = inline(parameters.bioluminescence.label);
-$('bioHelp').innerHTML = inline(ui.help);
-$('bioInfo').innerHTML = blocks(parameters.bioluminescence.info);
 
 $('cards').innerHTML = KEYS.map(k => `<button class="card" data-a="${k}"><canvas width="400" height="240" data-s="${k}"></canvas><div><h2>${inline(ANIMALS[k].name)}</h2><p>${inline(ANIMALS[k].sub)}</p></div></button>`).join('');
 document.querySelectorAll('.card canvas').forEach(cv => {
@@ -103,7 +100,6 @@ function show() {
     $('pname').innerHTML = inline(A.name);
     $('eyebtn').innerHTML = inline(ui.eye(A.short));
     $('pintro').innerHTML = blocks(A.intro);
-    $('bioluminescence').hidden = A !== dragon;
     $('home').hidden = true;
     $('play').hidden = false;
     $('result').hidden = true;
@@ -140,7 +136,7 @@ function start(d) {
       const draft = saved[type];
       if (draft?.type !== type || !COLS[draft.col - 1]) continue;
       const restored = eye.restore ? eye.restore(draft) : draft;
-      if (cost(restored) <= BUDGET) drafts[type] = restored;
+      if (cost(restored) <= BUDGET) drafts[type] = { bio: 0, ...restored };
     }
     build = Object.hasOwn(TYPES, d.build.type)
       ? drafts[d.build.type] ?? fresh(d.build.type)

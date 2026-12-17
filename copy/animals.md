@@ -62,7 +62,7 @@ You caught the shrimp in your red searchlight. It never saw you coming.
 
 ## dragonfish.no
 
-The shrimp in your red beam stayed invisible to you.
+The shrimp stayed hidden in the dark.
 
 ## dragonfish.facts.0
 

@@ -123,3 +123,7 @@ Eyes are expensive to grow and run. This animal would do fine with a cheaper eye
 ## tips.perfect
 
 Every part of this eye suits the animal. Nicely done.
+
+## tips.bio
+
+Turn on bioluminescence to light up the shrimp. You also need a second visual pigment to see the red light.

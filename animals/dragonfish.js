@@ -15,15 +15,16 @@ export default {
     A: .3,
     pos: 6
   },
-  spot: s => s.pig >= 2 && s.E >= .4,
+  spot: s => s.searchlight && s.E >= .4,
   real: {
     type: 'camera',
     ap: 10,
     vr: 0,
     density: 10,
     mix: 4,
-    len: 8,
+    len: 4,
     col: 2,
+    bio: 1,
     tap: 1,
     pos: 6
   },

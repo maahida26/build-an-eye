@@ -34,14 +34,12 @@ const [params, animals, feedback, general] = await Promise.all(
 );
 
 export const { cat, dragonfish, dragonfly, falcon } = animals;
-export const { parameters, eyes, colors, ratios, tapetumOptions } = params;
+export const { parameters, eyes, colors, ratios, yesNo, tapetumOptions } = params;
 const descriptions = params.descriptions;
 descriptions.rodToConeRatio = fill(descriptions.rodToConeRatio, descriptions);
 for (const [key, control] of Object.entries(parameters)) {
   control.info = descriptions[key];
 }
-parameters.facetAperture.info = descriptions.aperture;
-parameters.compoundReceptors.info = descriptions.photoreceptorDensity;
 
 export const { LABELS, grades, tips } = feedback;
 export const results = {

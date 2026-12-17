@@ -4,7 +4,9 @@ import { TYPES, COLS, cost } from '../engine/simulation.js';
 const $ = id => document.getElementById(id);
 import { score } from '../engine/scoring.js';
 import { controlsFor } from './controls.js';
-function tip(factor, stats, type) {
+function tip(factor, stats, build) {
+  const { type } = build;
+  if (factor === 'red' && !build.bio) return tips.bio;
   if (factor === 'bright') {
     const dim = stats.E < .7;
     if (type === 'camera') return dim ? tips.cameraDim : tips.cameraBright;
@@ -28,7 +30,7 @@ export function showResults(A, build, loadPreset) {
       list.push([results.ratio, R.rods + ' : ' + R.cones]);
       continue;
     }
-    const value = c.labels ? c.labels[v] : c.k === 'col' ? COLS[v - 1].full : c.k === 'pos' ? v <= 3 ? results.positions[0] : v >= 8 ? results.positions[1] : results.positions[2] : c.kind === 'range' ? v + ' / ' + c.max : c.opts.find(o => o.v === v).n;
+    const value = c.locked ? c.lo : c.labels ? c.labels[v] : c.k === 'col' ? COLS[v - 1].full : c.k === 'pos' ? v <= 3 ? results.positions[0] : v >= 8 ? results.positions[1] : results.positions[2] : c.kind === 'range' ? v + ' / ' + c.max : c.opts.find(o => o.v === v).n;
     list.push([c.label, value]);
   }
   $('result').innerHTML = `
@@ -37,7 +39,7 @@ export function showResults(A, build, loadPreset) {
     <h3>${inline(grade)}</h3>
     <p><b>${inline(A.spot(r.s) ? A.yes : A.no)}</b></p>
     <div class="rows">${r.rows.map(([k, v]) => `<div class="row"><span>${inline(LABELS[k])}</span><div class="t"><i style="width:${Math.round(v * 100)}%"></i></div><span>${Math.round(v * 100)}%</span></div>`).join('')}</div>
-    <div class="tip">${blocks(worst ? tip(worst[0], r.s, build.type) : tips.perfect)}</div>
+    <div class="tip">${blocks(worst ? tip(worst[0], r.s, build) : tips.perfect)}</div>
   </div>
   <div class="box real">
     <h3>${inline(results.heading(A.name.toLowerCase()))}</h3>

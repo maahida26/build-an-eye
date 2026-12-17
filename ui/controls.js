@@ -1,6 +1,6 @@
 import { inline, blocks, escape, plain } from './markdown.js';
-import { parameters, tapetumOptions, ui, readout } from './copy.js';
-import { TYPES, COLS, cost, stats, BUDGET } from '../engine/simulation.js';
+import { parameters, yesNo, tapetumOptions, ui, readout } from './copy.js';
+import { TYPES, COLS, cost, stats, BIO_COST, MULTI_COST, BUDGET } from '../engine/simulation.js';
 const $ = id => document.getElementById(id);
 const CTRL = [{
   k: 'type',
@@ -75,6 +75,22 @@ const CTRL = [{
     cost: 6
   }],
   ...parameters.tapetum
+}, {
+  k: 'bio',
+  kind: 'seg',
+  opts: [
+    { v: 0, n: yesNo[0], cost: 0 },
+    { v: 1, n: yesNo[1], cost: BIO_COST }
+  ],
+  ...parameters.bioluminescence
+}, {
+  k: 'multi',
+  kind: 'seg',
+  opts: [
+    { v: 0, n: yesNo[0], cost: 0 },
+    { v: 1, n: yesNo[1], cost: MULTI_COST }
+  ],
+  ...parameters.multizonality
 }];
 export function controlsFor(type) {
   const eye = TYPES[type];
@@ -87,8 +103,10 @@ function rangeControl(c) {
   const labels = c.labels
     ? '<div class="mix-labels" aria-hidden="true">' + c.labels.map(label => '<span>' + inline(label) + '</span>').join('') + '</div>'
     : '<div class="ends"><span>' + inline(c.lo) + '</span><span>' + inline(c.hi) + '</span></div>';
-  return `<input type="range" id="r-${c.k}" min="0" max="${c.max}" step="1" value="0" aria-label="${escape(plain(c.label))}">
-    ${labels}${c.ratio ? '<p class="ratio" id="ratio"></p>' : ''}`;
+  const lock = c.locked ? ` disabled aria-describedby="note-${c.k}"` : '';
+  const note = c.note ? `<p class="control-note" id="note-${c.k}">${inline(c.note)}</p>` : '';
+  return `<input type="range" id="r-${c.k}" min="0" max="${c.max}" step="1" value="0"${lock} aria-label="${escape(plain(c.label))}">
+    ${labels}${note}${c.ratio ? '<p class="ratio" id="ratio"></p>' : ''}`;
 }
 const isFree = key => key === 'pos' || key === 'mix';
 
@@ -97,7 +115,7 @@ function populate(controls) {
 }
 export function bindControls(getBuild, change, switchEye) {
   $('controls').addEventListener('input', e => {
-    if (e.target.type !== 'range') return;
+    if (e.target.type !== 'range' || e.target.disabled) return;
     const build = getBuild();
     const k = e.target.id.slice(2);
     let v = +e.target.value;
@@ -142,6 +160,11 @@ export function sync(build, animal) {
     if (c.kind === 'range') {
       const input = $('r-' + c.k);
       input.value = build[c.k];
+      if (c.locked) {
+        input.setAttribute('aria-valuetext', plain(c.lo));
+        $('k-' + c.k).innerHTML = inline(c.lo);
+        continue;
+      }
       if (c.labels) {
         const label = c.labels[build[c.k]];
         input.setAttribute('aria-valuetext', plain(label));

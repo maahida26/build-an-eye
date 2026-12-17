@@ -25,6 +25,7 @@ export default {
     mix: 3,
     len: 4,
     col: 2,
+    bio: 0,
     tap: 1,
     pos: 2
   },

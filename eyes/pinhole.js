@@ -4,7 +4,7 @@ export default {
   cost: 2,
   gather: .15,
   sharp: .12,
-  parameters: ['ap', 'rods', 'cones', 'col', 'pos'],
+  parameters: ['ap', 'rods', 'cones', 'col', 'pos', 'bio'],
   draw(o, src, {
     blur,
     r

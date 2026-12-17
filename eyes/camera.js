@@ -21,7 +21,7 @@ export default {
   cost: 10,
   gather: 1,
   sharp: 1,
-  parameters: ['ap', 'vr', 'density', 'mix', 'len', 'col', 'pos', 'tap'],
+  parameters: ['ap', 'vr', 'density', 'mix', 'len', 'col', 'pos', 'tap', 'bio'],
   draw(o, src, {
     blur,
     r

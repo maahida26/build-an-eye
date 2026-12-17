@@ -22,8 +22,7 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [x] **User** [Color vision · info](copy/parameters.md#L35) — In vertebrates, color vision typically depends on how many classes of cone cells an organism has. Typically, the more cone cell classes you have, the more colors you can detect. Monochromats only see shades of gray while tetrachromats have the same color vision as trichromats (i.e. humans) and can also detect ultraviolet light. Some organisms have even more classes, and can see even more!
 - [ ] **Review** [Eye position · info](copy/parameters.md#L39) — Forward-facing eyes overlap their views, giving depth perception (binocular vision), which helps hunters judge the distance to prey. Eyes on the sides of the head see almost all the way around, which helps spot danger, but they overlap very little.
 - [x] **User** [Tapetum lucidum · info](copy/parameters.md#L43) — The tapetum lucidum is a layer of tissue behind the eye’s retina that reflects visible light back through the retina. This increases the amount of light available to the photoreceptors, improving animals’ ability to see in dim light environments.
-- [x] **User** [Photoreceptors · info](copy/parameters.md#L15) — Photoreceptors are specialized cells that detect light.
-- [x] **User** [Facet aperture · info](copy/parameters.md#L7) — Uses the shared aperture description.
+- [x] **User** [Multizonality · info](copy/parameters.md#L251) — The organism’s eyes are split into **specialized upper (dorsal) and lower (ventral) zones**, similar to a **bifocal** lens. The dorsal zone faces the sky, with **larger facets** that improve prey detection. The ventral zone faces the ground, with **smaller facets** that detect longer wavelengths, which is helpful in observing land patterns.
 - [x] **User** [Bioluminescence · info](copy/parameters.md#L47) — Many deep sea organisms produce light by chemical reactions within their body. Organisms may have visual adaptations to see the bioluminescence produced by themselves or organisms, which facilitates prey detection and communication.
 
 ## Animal cards, missions, outcomes and real-eye facts
@@ -49,7 +48,7 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Review** [sub](copy/animals.md#L51) — The deep sea, 1,000 m down
 - [ ] **Review** [intro](copy/animals.md#L55) — No sunlight reaches this deep. The only light comes from glowing animals, mostly blue. Your dragonfish has a secret: an organ under its eye that shines a red searchlight. Can your eye see what that beam lights up?
 - [ ] **Review** [yes](copy/animals.md#L59) — You caught the shrimp in your red searchlight. It never saw you coming.
-- [ ] **Review** [no](copy/animals.md#L63) — The shrimp in your red beam stayed invisible to you.
+- [ ] **AI** [no](copy/animals.md#L63) — The shrimp stayed hidden in the dark.
 - [ ] **Review** [facts[0]](copy/animals.md#L67) — Almost no deep-sea animals can see red light, so the loosejaw’s red searchlight works like a sniper scope: it lights up prey that never notices.
 - [ ] **Review** [facts[1]](copy/animals.md#L71) — Its retina is made of rods, and very long ones, to catch every scrap of light. It uses huge pupils and a reflective layer behind the retina too.
 - [ ] **Review** [facts[2]](copy/animals.md#L75) — Like most fish, its pupils barely change size. It breaks the cone rule too. It sees red with almost no cones, using extra rod pigments plus a pigment made from chlorophyll, probably taken from the tiny copepods it eats.
@@ -103,6 +102,7 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Review** [Detail · pinhole](copy/feedback.md#L103) — Things look too blurry. More cones or a sharper type of eye would help (camera eyes are sharpest).
 - [ ] **Review** [Color](copy/feedback.md#L107) — This animal needs more color channels to pick out what matters here.
 - [ ] **Review** [Red light](copy/feedback.md#L111) — You can’t see your own red searchlight. A second visual pigment would let you see red light.
+- [ ] **AI** [Searchlight off](copy/feedback.md#L127) — Turn on bioluminescence to light up the shrimp. You also need a second visual pigment to see the red light.
 - [ ] **Review** [Eye position](copy/feedback.md#L115) — Your eyes point the wrong way for this lifestyle. Think about whether this animal hunts (depth) or needs to see all around.
 - [ ] **Review** [Energy](copy/feedback.md#L119) — Eyes are expensive to grow and run. This animal would do fine with a cheaper eye. Try spending fewer tokens.
 - [ ] **Review** [No weak factor](copy/feedback.md#L123) — Every part of this eye suits the animal. Nicely done.
@@ -134,14 +134,15 @@ Keep these descriptions focused on biology. Token instructions belong on the hom
 - [ ] **Review** [Control label](copy/parameters.md#L131) — Color vision
 - [ ] **Review** [Control label](copy/parameters.md#L135) — Eye position / Facing forward / On the sides
 - [ ] **Review** [Control label](copy/parameters.md#L147) — Tapetum lucidum
-- [ ] **AI** [Control label](copy/parameters.md#L155) — Photoreceptors
-- [ ] **AI** [Control label](copy/parameters.md#L159) — Facet aperture
+- [x] **User** [Compound aperture note](copy/parameters.md#L155) — Aperture is always fixed for compound eyes
+- [x] **User** [Control label](copy/parameters.md#L159) — Multizonality
 - [ ] **Review** [Eye button](copy/parameters.md#L203) — Pit & pinhole
 - [ ] **Review** [Eye button](copy/parameters.md#L207) — Compound
 - [ ] **Review** [Eye button](copy/parameters.md#L211) — Camera
 - [ ] **User** [Ratio options](copy/parameters.md#L215) — All Cones / Low / Medium / High / All Rods
 - [ ] **Review** [Color options and full names](copy/parameters.md#L163) — Mono / Monochromacy / Di / Dichromacy / Tri / Trichromacy / Tetra / Tetrachromacy / 5 or more / Five or more color classes
 - [ ] **Review** [Tapetum buttons](copy/parameters.md#L235) — None / Yes
+- [ ] **User** [Bioluminescence options](copy/parameters.md#L243) — No / Yes
 - [ ] **Review** [Disclosure](copy/general.md#L155) — What is this?
 - [ ] **AI** [Ratio cost](copy/general.md#L163) — {option} · Free
 - [ ] **Review** [Costs](copy/general.md#L159) — Free / {count} token / {count} tokens

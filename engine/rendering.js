@@ -178,7 +178,7 @@ export function render(view, A, build, mode) {
     t.drawImage(lay.red, 0, 0);
     t.globalAlpha = 1;
   } else {
-    if (s.pig >= 2) t.drawImage(lay.red, 0, 0);
+    if (s.searchlight) t.drawImage(lay.red, 0, 0);
     if (s.cls >= 4) t.drawImage(lay.uv, 0, 0);
   }
   const img = t.getImageData(0, 0, W, H);

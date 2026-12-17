@@ -7,18 +7,23 @@ export const TYPES = {
   compound,
   camera
 };
+export const MULTI_COST = 10;
+export const BIO_COST = 6;
 export const BUDGET = 50;
 export const COLS = [0, 4, 8, 12, 16].map((cost, i) => ({ ...colors[i], cost }));
-export const cost = b => b.ap + b.vr + (b.density ?? (b.rods + b.cones)) + b.len + COLS[b.col - 1].cost + (b.tap ? 6 : 0) + TYPES[b.type].cost;
+export const cost = b => b.ap + b.vr + (b.density ?? (b.rods + b.cones)) + b.len + COLS[b.col - 1].cost + (b.tap ? 6 : 0) + (b.bio ? BIO_COST : 0) +
+  (b.type === 'compound' && b.multi ? MULTI_COST : 0) + TYPES[b.type].cost;
 export const fresh = (type = 'pinhole') => ({
   type,
   ap: 0,
   vr: 0,
-  ...(type === 'camera' ? {density: 0, mix: 2} : {rods: 0, cones: 0}),
+  ...(type === 'camera' ? {density: 0, mix: 2} :
+    type === 'compound' ? {density: 0, multi: 0} : {rods: 0, cones: 0}),
   len: 0,
   col: 1,
   tap: 0,
-  pos: 5
+  bio: 0,
+  pos: type === 'compound' ? 10 : 5
 });
 export function stats(build, L) {
   const eye = TYPES[build.type];
@@ -43,6 +48,7 @@ export function stats(build, L) {
     A,
     cls,
     pig,
+    searchlight: Boolean(b.bio) && pig >= 2,
     sat,
     bright,
     fov: Math.round(120 + b.pos * 24),
