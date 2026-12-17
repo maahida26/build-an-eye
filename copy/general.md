@@ -26,7 +26,7 @@ Spend your 45 tokens.
 
 ## home.steps.1.body
 
-Each part of the eye has a price. Sliders cost 1 token per step, buttons show their price, and both eye position and rod-to-cone ratio are free. Each eye type remembers its own design and balance while you try the others.
+Each part of the eye has a price. Sliders cost 1 token per step, buttons show their price, and both eye position and rod-to-cone ratio are free.
 
 ## home.steps.2.title
 
@@ -46,7 +46,7 @@ You’ll get a score and learn how the real animal’s eye works.
 
 ## home.search
 
-An educational eye-design game. Pick a cat, dragonfly, stoplight loosejaw dragonfish or peregrine falcon, spend 45 tokens on aperture, aperture variability, rods and cones, rod length, color vision, eye position, tapetum lucidum and eye type, then see the animal's habitat through the eye you built. It scores how well the eye suits the animal and shows the real animal's eye. Like a biology simulation or vision sandbox.
+An educational eye-design game. Pick a cat, dragonfly, stoplight loosejaw dragonfish, or peregrine falcon, spend 45 tokens on aperture, aperture variability, rods and cones, rod length, color vision, eye position, tapetum lucidum, and eye type, then see the animal's habitat through the eye you built. It scores how well the eye suits the animal and shows the real animal's eye. Like a biology simulation or vision sandbox.
 
 ## readout.headings.0
 
