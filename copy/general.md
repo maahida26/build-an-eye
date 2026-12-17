@@ -42,7 +42,7 @@ Press Test my eye.
 
 ## home.steps.3.body
 
-You’ll get a score and a tip. Then see the real animal’s eye.
+You’ll get a score and learn how the real animal’s eye works.
 
 ## home.search
 
