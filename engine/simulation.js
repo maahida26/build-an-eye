@@ -30,19 +30,20 @@ export const COLS = [{
   cost: 16,
   full: 'Five or more color classes'
 }];
-export const cost = b => b.ap + b.vr + b.rods + b.cones + b.len + COLS[b.col - 1].cost + (b.tap ? 6 : 0) + TYPES[b.type].cost;
+export const cost = b => b.ap + b.vr + (b.density ?? (b.rods + b.cones)) + b.len + COLS[b.col - 1].cost + (b.tap ? 6 : 0) + TYPES[b.type].cost;
 export const fresh = (type = 'pinhole') => ({
   type,
   ap: 0,
   vr: 0,
-  rods: 0,
-  cones: 0,
+  ...(type === 'camera' ? {density: 0, mix: 2} : {rods: 0, cones: 0}),
   len: 0,
   col: 1,
   tap: 0,
   pos: 5
 });
-export function stats(b, L) {
+export function stats(build, L) {
+  const eye = TYPES[build.type];
+  const b = eye.receptors ? {...build, ...eye.receptors(build)} : build;
   const t = TYPES[b.type],
     dim = L < .3;
   const S = t.gather * (.4 + b.ap * .16) * (.3 + b.rods * .35 + b.cones * .12) * (1 + b.len * .12) * (b.tap ? 1.6 : 1);

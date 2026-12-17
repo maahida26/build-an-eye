@@ -3,8 +3,8 @@ const $ = id => document.getElementById(id);
 import { score, LABELS } from '../engine/scoring.js';
 import { controlsFor } from './controls.js';
 const TIPS = {
-  bright: (s, type) => type !== 'camera' ? s.E < .7 ? 'Your world is too dark. Try a wider aperture or more photoreceptors.' : 'Your view is washed out. Try a smaller aperture.' : s.E < .7 ? 'Your world is too dark. Try a wider aperture, more aperture variability, more rods, longer rods or a tapetum lucidum.' : 'Your eye lets in far too much light for this place, so everything washes out. Try a smaller aperture, more aperture variability, fewer rods or no tapetum.',
-  sharp: (_, type) => type === "compound" ? "Try increasing photoreceptors or switching to a sharper eye type." : 'Things look too blurry. More cones or a sharper type of eye would help (camera eyes are sharpest).',
+  bright: (s, type) => type !== 'camera' ? s.E < .7 ? 'Your world is too dark. Try a wider aperture or more photoreceptors.' : 'Your view is washed out. Try a smaller aperture.' : s.E < .7 ? 'Your world is too dark. Try a wider aperture, more aperture variability, a higher rod-to-cone ratio, longer rods or a tapetum lucidum.' : 'Your eye lets in far too much light for this place, so everything washes out. Try a smaller aperture, more aperture variability, a lower rod-to-cone ratio or no tapetum.',
+  sharp: (_, type) => type === 'camera' ? 'Try higher photoreceptor density. In bright light, a lower rod-to-cone ratio can also sharpen detail.' : type === "compound"  ? "Try increasing photoreceptors or switching to a sharper eye type." : 'Things look too blurry. More cones or a sharper type of eye would help (camera eyes are sharpest).',
   color: () => 'This animal needs more color channels to pick out what matters here.',
   red: () => 'You can’t see your own red searchlight. A second visual pigment would let you see red light.',
   view: () => 'Your eyes point the wrong way for this lifestyle. Think about whether this animal hunts (depth) or needs to see all around.',
@@ -24,7 +24,7 @@ export function showResults(A, build, loadPreset) {
       list.push(['Rods : cones', R.rods + ' : ' + R.cones]);
       continue;
     }
-    const value = c.k === 'col' ? COLS[v - 1].full : c.k === 'pos' ? v <= 3 ? 'Facing forward' : v >= 8 ? 'All around' : 'Partly forward, partly sideways' : c.kind === 'range' ? v + ' / ' + c.max : c.opts.find(o => o.v === v).n;
+    const value = c.labels ? c.labels[v] : c.k === 'col' ? COLS[v - 1].full : c.k === 'pos' ? v <= 3 ? 'Facing forward' : v >= 8 ? 'All around' : 'Partly forward, partly sideways' : c.kind === 'range' ? v + ' / ' + c.max : c.opts.find(o => o.v === v).n;
     list.push([c.label, value]);
   }
   $('result').innerHTML = `

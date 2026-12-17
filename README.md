@@ -44,6 +44,8 @@ The dragonfly replaced a box jellyfish that was in the first version.
 | Type of eye | Buttons | Pit & pinhole 0, Compound 6, Concave mirror 8, Camera 12 |
 | Aperture | Slider 0–10 | 1 per step |
 | Aperture variability | Slider 0–6 | 1 per step |
+| Photoreceptor density (camera) | Slider 0–20 | 1 per step |
+| Rod-to-cone ratio (camera) | All Cones, Low, Medium, High, All Rods | Free |
 | Rods | Slider 0–10 | 1 per step |
 | Cones | Slider 0–10 | 1 per step (the rod to cone ratio is shown under it) |
 | Rod length | Slider 0–8 | 1 per step |
@@ -53,7 +55,9 @@ The dragonfly replaced a box jellyfish that was in the first version.
 
 Each eye type has its own draft and 50-token budget for the current animal. Switching types restores the corresponding settings, even when the previous design has spent all 50 tokens. Testing evaluates only the selected draft. Loading a real eye replaces the draft for its type. Changing animals or reloading starts fresh, except when the host restores a hot snapshot.
 
-All types have aperture, cones (photoreceptors for compound), color vision and eye position. Pit & pinhole adds rods. Mirror adds rods and rod length. Camera has all controls. Unavailable settings stay at zero.
+All types have aperture, color vision and eye position. Compound uses photoreceptors. Pit & pinhole uses rods and cones. Mirror adds rod length.
+
+Camera uses density for the combined number of rods and cones. The five ratio settings allocate 0%, 1/6, 1/2, 4/5 or 100% of density to rods and the rest to cones. Fractional amounts are kept for simulation. At Medium, density 20 reproduces 10 rods and 10 cones. The preset table below shows equivalent counts. Cat uses 10 High, dragonfish 10 All Rods and falcon 12 Low. Rod length remains independent. Unavailable settings stay at zero.
 
 Everything at maximum adds up to well over 50, which forces trade-offs. The game won't let the player go over budget: sliders stop at the remaining amount, and parameter buttons the player can't afford are greyed out.
 

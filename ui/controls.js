@@ -34,6 +34,21 @@ const CTRL = [{
   hi: 'Very flexible',
   info: 'Aperture variability is how much an eye can change the size of its aperture. Your pupils shrink in bright light and widen in the dark, so you can see in both. An eye with a fixed aperture is stuck with one setting: a wide one is dazzled by sunlight, and a narrow one is blind at night. The more variable the aperture, the better the eye copes with both too much and too little light.'
 }, {
+  k: 'density',
+  kind: 'range',
+  label: 'Photoreceptor density',
+  max: 20,
+  lo: 'None',
+  hi: 'Many',
+  info: 'Photoreceptors are light-sensitive cells in the retina. Density describes how many rods and cones are packed into a given area. More receptors can help an eye collect light or resolve finer detail.'
+}, {
+  k: 'mix',
+  kind: 'range',
+  label: 'Rod-to-cone ratio',
+  labels: TYPES.camera.ratios,
+  max: TYPES.camera.ratios.length - 1,
+  info: 'Rods are sensitive to dim light. Cones provide color and fine detail in bright light. A low ratio means mostly cones, medium means equal numbers, and high means mostly rods.'
+}, {
   k: 'rods',
   kind: 'range',
   label: 'Rods',
@@ -98,8 +113,17 @@ export function controlsFor(type) {
     ...eye.overrides?.[c.k]
   }));
 }
+function rangeControl(c) {
+  const labels = c.labels
+    ? '<div class="mix-labels" aria-hidden="true">' + c.labels.map(label => '<span>' + label + '</span>').join('') + '</div>'
+    : '<div class="ends"><span>' + c.lo + '</span><span>' + c.hi + '</span></div>';
+  return `<input type="range" id="r-${c.k}" min="0" max="${c.max}" step="1" value="0" aria-label="${c.label}">
+    ${labels}${c.ratio ? '<p class="ratio" id="ratio"></p>' : ''}`;
+}
+const isFree = key => key === 'pos' || key === 'mix';
+
 function populate(controls) {
-  $('controls').innerHTML = controls.map(c => `<div class="ctl"><div class="ch"><b>${c.label}</b><span class="cost" id="k-${c.k}"></span></div>${c.kind === 'range' ? `<input type="range" id="r-${c.k}" min="0" max="${c.max}" step="1" value="0" aria-label="${c.label}"><div class="ends"><span>${c.lo}</span><span>${c.hi}</span></div>${c.ratio ? '<p class="ratio" id="ratio"></p>' : ''}` : `<div class="seg" role="group" aria-label="${c.label}">${c.opts.map(o => `<button data-k="${c.k}" data-v="${o.v}">${o.n}<small>${o.cost} tokens</small></button>`).join('')}</div>`}<details><summary>What is this?</summary><p>${c.info}</p></details></div>`).join('');
+  $('controls').innerHTML = controls.map(c => `<div class="ctl"><div class="ch"><b>${c.label}</b><span class="cost" id="k-${c.k}"></span></div>${c.kind === 'range' ? rangeControl(c) : `<div class="seg" role="group" aria-label="${c.label}">${c.opts.map(o => `<button data-k="${c.k}" data-v="${o.v}">${o.n}<small>${o.cost} tokens</small></button>`).join('')}</div>`}<details><summary>What is this?</summary><p>${c.info}</p></details></div>`).join('');
 }
 export function bindControls(getBuild, change, switchEye) {
   $('controls').addEventListener('input', e => {
@@ -107,7 +131,7 @@ export function bindControls(getBuild, change, switchEye) {
     const build = getBuild();
     const k = e.target.id.slice(2);
     let v = +e.target.value;
-    if (k !== 'pos') {
+    if (!isFree(k)) {
       const room = BUDGET - (cost(build) - build[k]);
       if (v > room) {
         v = room;
@@ -146,8 +170,15 @@ export function sync(build, animal) {
   $('used').style.width = used * 100 / BUDGET + '%';
   for (const c of controls) {
     if (c.kind === 'range') {
-      $('r-' + c.k).value = build[c.k];
-      $('k-' + c.k).textContent = c.k === 'pos' ? 'Free' : `${build[c.k]} token${build[c.k] === 1 ? '' : 's'}`;
+      const input = $('r-' + c.k);
+      input.value = build[c.k];
+      if (c.labels) {
+        const label = c.labels[build[c.k]];
+        input.setAttribute('aria-valuetext', label);
+        $('k-' + c.k).textContent = label + ' · Free';
+        continue;
+      }
+      $('k-' + c.k).textContent = isFree(c.k) ? 'Free' : `${build[c.k]} token${build[c.k] === 1 ? '' : 's'}`;
     } else {
       const curOpt = c.opts.find(o => o.v === build[c.k]);
       $('k-' + c.k).textContent = `${curOpt.cost} tokens`;

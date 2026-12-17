@@ -79,3 +79,12 @@ details p{margin:6px 0 0}
 .btns button:first-child{background:var(--sup);color:#fff}
 
 [hidden] { display: none !important; }
+.mix-labels {
+  display: grid;
+  grid-template-columns: 1fr 2fr 2fr 2fr 1fr;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.2;
+  color: var(--mute);
+  margin-top: -6px;
+}

@@ -111,10 +111,9 @@ function start(d) {
   if (d && d.cur && KEYS.includes(d.cur) && d.build && TYPES[d.build.type] && COLS[d.build.col - 1]) {
     cur = d.cur;
     drafts = d.drafts ?? {};
-    build = {
-      ...fresh(),
-      ...d.build
-    };
+    if (drafts.camera) drafts.camera = TYPES.camera.restore(drafts.camera);
+    build = d.build.type === 'camera' ? TYPES.camera.restore(d.build) : d.build;
+    drafts[build.type] = build;
   }
   show();
 }
