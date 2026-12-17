@@ -26,19 +26,7 @@ The mouse slipped away into the dark grass.
 
 ## cat.facts.0
 
-Slit pupils open into huge circles at night and narrow to thin slits in sunlight. Their size can change far more than a human pupil’s can.
-
-## cat.facts.1
-
-The retina is packed with rods, and a tapetum lucidum bounces light back through them. That is the source of the green eyeshine.
-
-## cat.facts.2
-
-Cats have two cone types, so they are dichromats: they see blues and yellows well but mix up reds and greens.
-
-## cat.facts.3
-
-Eyes face forward for strong depth perception, which is ideal for judging a pounce.
+Cats have slit pupils that expand into huge circles at night and constrict into narrow slits when exposed to bright light. They are crepuscular hunters, hunting from dusk to dawn, which is why they have a large density of rods and a tapetum lucidum that bounces light back out to their retina — both features increase the probability of catching photons with their photoreceptors. This tapetum lucidum is also the reason why cats eyes’ shine at night. 
 
 ## dragonfish.name
 
@@ -106,19 +94,7 @@ The gnats at the edge of your view went unnoticed.
 
 ## dragonfly.facts.0
 
-A dragonfly’s two compound eyes are enormous. Each can have tens of thousands of ommatidia, and together they wrap around almost the whole head, giving nearly 360° vision.
-
-## dragonfly.facts.1
-
-Insects don’t have rods and cones. Their photoreceptors work differently, but in this game they count as cones because they give color and detail in bright light.
-
-## dragonfly.facts.2
-
-Dragonflies carry an unusually large number of opsin genes, many more than humans have, including ones for ultraviolet light. That puts them well beyond tetrachromacy, and their color vision may be richer than any bird’s.
-
-## dragonfly.facts.3
-
-Their pupils can’t change size, but they also have three tiny simple eyes (ocelli) on top of the head that help them stay level in flight.
+A dragonfly has two enormous compound eyes, each of which contains tens of thousands of ommatidia. These eyes are split into dorsal and ventral regions, simultaneously carrying out different functions. Dragonflies also have three tiny simple eyes, or ocelli, in the middle of their heads, which help them stay oriented. 
 
 ## falcon.name
 
